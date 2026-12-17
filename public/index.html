@@ -10,6 +10,9 @@
 <meta property="og:title" content="Darsdosh AI — shaxsiy AI o'qituvchi">
 <meta property="og:description" content="Savol bering, tushuntirish oling, yangi testlar ishlang va xatolaringizni tahlil qiling — o'zbek tilida.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Darsdosh AI">
+<meta property="og:image" content="https://eduvision-ai-mf31.onrender.com/icon-512.png">
+<meta name="application-name" content="Darsdosh AI">
 <meta name="theme-color" content="#17266e">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -508,7 +511,7 @@ tbody tr:hover td{background:var(--sheet-2)}
       <!-- ===================== QUIZ ===================== -->
       <section class="view" id="view-quiz">
         <div class="card" id="quizSetup">
-          <div class="card-h"><div><h3>Yangi test yaratish</h3><div class="sub" id="qSetupSub">Fan va mavzuni tanlang — Gemini har safar yangi savollar tuzadi</div></div><span class="tag violet" id="qSourceTag">Gemini AI · zaxira bazada <span id="bankCount" style="margin-left:4px"></span> savol</span></div>
+          <div class="card-h"><div><h3>Yangi test yaratish</h3><div class="sub" id="qSetupSub">Fan va mavzuni tanlang — savollar darhol tayyor, kutish shart emas. <button class="btn btn-ghost btn-sm" type="button" data-action="quiz-ai" style="margin-left:6px;padding:4px 10px">✨ Gemini bilan yangi savollar</button></div></div><span class="tag violet" id="qSourceTag">Tayyor bazada <span id="bankCount" style="margin:0 4px"></span> savol</span></div>
           <div class="q-setup">
             <div class="field"><label for="qSubject">Fan</label><select class="select" id="qSubject"></select></div>
             <div class="field"><label for="qTopic">Mavzu</label><select class="select" id="qTopic"></select></div>
@@ -590,6 +593,7 @@ tbody tr:hover td{background:var(--sheet-2)}
 <div class="overlay" id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 <div class="toasts" id="toasts"></div>
 
+<script src="/bank.js"></script>
 <script>
 "use strict";
 /* =====================================================================
@@ -726,6 +730,7 @@ const BANK = [
     e:"Teri — yuzasi va massasi bo'yicha eng katta organ; u tanani himoya qiladi.",
     w:[null,"Jigar eng katta ichki organ, lekin teri undan katta.","O'pka katta, ammo teridan kichik.","Miya teridan ancha kichik."] }
 ];
+if (Array.isArray(window.EXTRA_BANK)) BANK.push(...window.EXTRA_BANK);   // 1000+ tayyor savol (public/bank.js)
 const BANK_BY_ID = Object.fromEntries(BANK.map(q => [q.id, q]));
 
 /* Prepared explanations for the DEMO AI teacher (keyword matched). */
@@ -890,8 +895,10 @@ const QuizService = {
   },
   /** Builds a quiz from the sample bank. Replace with an AI generator later (same return shape). */
   generate(subject, topic, count) {
-    let pool = BANK.filter(q => q.s === subject && (topic === "all" || q.t === topic));
-    pool = shuffle(pool.slice());
+    const all = BANK.filter(q => q.s === subject && (topic === "all" || q.t === topic));
+    const done = new Set(); for (const h of state.history) for (const a of h.answers) done.add(a.id);
+    const fresh = shuffle(all.filter(q => !done.has(q.id))), old = shuffle(all.filter(q => done.has(q.id)));
+    let pool = fresh.concat(old);                              // avval hali ishlanmagan savollar
     const qs = pool.slice(0, Math.min(count, pool.length));
     return qs.map(q => {                                     // shuffle options, keep track of the right one
       const order = shuffle([0, 1, 2, 3]);
@@ -1246,16 +1253,15 @@ async function startQuiz(forceBank) {
   if (quizLoading) return;
   const s = $("#qSubject").value, t = $("#qTopic").value, n = +$("#qCount").value;
   let qs, source = "bank";
-  if (useAiQuiz() && forceBank !== true) {
+  if (useAiQuiz() && forceBank === "ai") {
     quizLoading = true; $("#qStart").disabled = true; quiz = null;
     $("#quizArea").innerHTML = `<div class="card"><div class="answer-head"><div class="bot">${ic("spark")}</div><div><b>Gemini yangi savollar tuzmoqda...</b><div class="small muted">${esc(SUBJECTS[s].name)} · ${esc(topicName(s, t))} · ${n} ta savol — odatda 5–20 soniya</div></div></div><div class="typing"><i></i><i></i><i></i></div></div>`;
     $("#quizArea").scrollIntoView({ behavior: "smooth", block: "start" });
     try { qs = await QuizService.generateAI(s, t, n); source = "ai"; }
     catch (e) {
-      $("#quizArea").innerHTML = `<div class="card"><div class="err-card">${ic("alert")}<div style="flex:1"><b>${esc(e.message || "Test tuzib bo'lmadi")}</b><div class="hint">${esc(e.hint || "")}</div><div class="code">Xato kodi: ${esc(e.code || "UNKNOWN")}</div>
-        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-action="quiz-ai-retry">${ic("refresh")}Qayta urinish</button><button class="btn btn-ghost btn-sm" type="button" data-action="quiz-bank">${ic("book")}Tayyor savollardan test</button></div></div></div></div>`;
       if (["SERVER_OFFLINE", "NO_KEY", "INVALID_KEY"].includes(e.code)) AIStatus.check();
-      return;
+      qs = QuizService.generate(s, t, n);                       // Gemini band bo'lsa — kuttirmasdan tayyor bazadan
+      toast("Gemini hozir band — test tayyor savollardan tuzildi", "info");
     } finally { quizLoading = false; $("#qStart").disabled = false; }
   } else {
     qs = QuizService.generate(s, t, n);
@@ -1472,7 +1478,8 @@ document.addEventListener("click", e => {
   if (d.viewResult) { const h = state.history.find(x => x.id === d.viewResult); if (h) { modal(resultHTML(h, false)); requestAnimationFrame(() => { const r = $("#resRing"); if (r) ring(r, Math.round(100 * h.score / h.total), "natija", pctColor(Math.round(100 * h.score / h.total))); }); } return; }
   switch (d.action) {
     case "retry": return go("quiz", { subject: d.s, topic: d.t, start: true });
-    case "quiz-ai-retry": return startQuiz();
+    case "quiz-ai-retry": return startQuiz("ai");
+    case "quiz-ai": return startQuiz("ai");
     case "quiz-bank": return startQuiz(true);
     case "explain-topic": return go("teacher", { subject: d.s, question: `${topicName(d.s, d.t)} mavzusini tushuntirib bering`, autoAsk: true });
     case "quiz-from-answer": return go("quiz", { subject: SUBJECTS[d.s] ? d.s : "math" });

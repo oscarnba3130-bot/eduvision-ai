@@ -1,6 +1,6 @@
 // Darsdosh AI — oddiy service worker: sahifa va shriftlarni keshlaydi, AI so'rovlarini keshlamaydi
-const CACHE = "darsdosh-v1";
-const SHELL = ["/", "/index.html", "/fonts/fonts.css", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest"];
+const CACHE = "darsdosh-v2";
+const SHELL = ["/", "/index.html", "/bank.js", "/fonts/fonts.css", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
