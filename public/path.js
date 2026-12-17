@@ -113,7 +113,7 @@
       const x = Math.round(Math.sin(i * 0.9) * 70), cls = i < at ? "done" : i === at ? "cur" : "lock";
       const icon = st.type === "chest" ? "🎁" : st.type === "review" ? "🏆" : i < at ? "✔" : "★";
       const tip = i === at ? `<span class="dl-tip">${st.type === "chest" ? "OCHISH" : st.type === "review" ? "BO'LIM SINOVI" : "BOSHLASH"}</span>` : "";
-      html += `<button type="button" class="dl-node ${cls}" style="left:${x}px;--nc:${uc};--ns:rgba(0,0,0,.25)" data-pa="node" data-i="${i}">${tip}${icon}</button>`;
+      html += `<button type="button" class="dl-node ${cls}" style="left:${x}px;${cls === "cur" ? `--nc:${uc};--ns:rgba(0,0,0,.25)` : ""}" data-pa="node" data-i="${i}">${tip}${icon}</button>`;
     });
     html += `</div>`;
     if (!list.length) html += `<div class="empty">Bu mavzu uchun hali savollar yetarli emas.</div>`;
