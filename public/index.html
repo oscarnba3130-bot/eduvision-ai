@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2317266e%22/%3E%3Cstop offset=%221%22 stop-color=%22%231f3aa8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22url(%23g)%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2234%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3EE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="description" content="EDUVISION AI — o'quvchilar uchun bepul AI o'qituvchi: 11 fan bo'yicha o'zbek tilida bosqichma-bosqich tushuntirish, har safar yangi testlar, xatolar tahlili va shaxsiy o'quv reja.">
+<meta name="keywords" content="AI o'qituvchi, onlayn test, matematika, ingliz tili, o'zbek tilida ta'lim, maktab, EDUVISION AI">
+<meta property="og:title" content="EDUVISION AI — shaxsiy AI o'qituvchi">
+<meta property="og:description" content="Savol bering, tushuntirish oling, yangi testlar ishlang va xatolaringizni tahlil qiling — o'zbek tilida.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17266e">
+<!--GOOGLE_VERIFICATION-->
+<title>EDUVISION AI — o'zbek tilida AI o'qituvchi va onlayn testlar</title>
+<style>
+/* ============================================================
+   EDUVISION AI — "Daftar" dizayn tizimi
+   Katakli daftar varag'i, siyoh ko'k, o'qituvchining qizil ruchkasi
+   ============================================================ */
+:root{
+  --paper:#ffffff; --page:#eef2f8; --sheet-2:#f6f8fc;
+  --line:#d9e0ec; --line-2:#e8edf5; --grid:rgba(31,58,168,.075);
+  --ink:#1a2233; --ink-2:#4b5568; --ink-3:#7b8598;
+  --cover:#17266e; --cover-2:#1f3291;
+  --blue:#1f3aa8; --blue-600:#182f8c; --blue-50:#e9eefb; --blue-100:#cdd8f3;
+  --violet:#5b3fd9; --violet-50:#efebfd;
+  --green:#13895f; --green-50:#e4f4ec; --red:#d92b3a; --red-50:#fcebed; --amber:#c9821a; --amber-50:#fbf1e0;
+  --marker:#ffe45c;
+  --grad:var(--blue);
+  --shadow-sm:0 1px 0 rgba(26,34,51,.04);
+  --shadow:0 1px 0 rgba(26,34,51,.05),0 6px 16px -8px rgba(23,38,110,.18);
+  --shadow-lg:0 24px 48px -16px rgba(23,38,110,.35);
+  --r-sm:6px; --r:10px; --r-lg:14px;
+  --font:"Onest","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --display:"Unbounded","Onest","Segoe UI",system-ui,sans-serif;
+  --hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--page);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.icon{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+code{font-family:inherit;font-weight:600;background:var(--blue-50);color:var(--blue-600);padding:1px 6px;border-radius:4px;font-size:.92em}
+
+/* ============================================================ layout: muqova + varaq */
+.app{display:flex;min-height:100vh}
+.sidebar{width:256px;flex:none;background:var(--cover);color:#dfe5fb;display:flex;flex-direction:column;padding:22px 14px 16px;position:sticky;top:0;height:100vh;z-index:40;transition:transform .3s ease;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:22px 22px}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 26px}
+.brand-logo{width:38px;height:38px;border-radius:9px;background:#fff;display:grid;place-items:center}
+.brand-logo svg{width:21px;height:21px;stroke:var(--cover)}
+.brand-name{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.2px;color:#fff}
+.brand-name span{color:#fff;font-weight:500;opacity:.7}
+.brand-sub{font-size:11.5px;color:#a9b4e0;margin-top:1px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav-label{font-size:12px;font-weight:500;color:#8d99cf;padding:16px 12px 6px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:#d3daf6;font-weight:500;font-size:14.5px;transition:background .15s,color .15s;text-align:left;width:100%;position:relative}
+.nav-item .icon{stroke:#a9b4e0}
+.nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav-item.active{background:#fff;color:var(--cover);font-weight:600}
+.nav-item.active .icon{stroke:var(--blue)}
+.nav-badge{margin-left:auto;font-size:11px;font-weight:600;background:rgba(255,255,255,.12);color:#fff;padding:2px 8px;border-radius:20px}
+.nav-item.active .nav-badge{background:var(--blue-50);color:var(--blue)}
+.sidebar-foot{margin-top:auto}
+.upgrade{border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:var(--r);padding:14px;margin-bottom:12px;background:rgba(255,255,255,.04)}
+.upgrade b{display:block;font-size:13.5px;font-weight:600;margin-bottom:4px}
+.upgrade p{font-size:12.5px;color:#b8c2ea;margin-bottom:10px;line-height:1.45}
+.upgrade button{background:transparent;color:#fff;font-weight:600;font-size:12.5px;padding:6px 11px;border-radius:6px;border:1px solid rgba(255,255,255,.3)}
+.upgrade button:hover{background:rgba(255,255,255,.1)}
+.user-card{display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r);border:1px solid rgba(255,255,255,.14);width:100%;text-align:left;color:#fff}
+.user-card:hover{background:rgba(255,255,255,.06)}
+.user-card .icon{stroke:#a9b4e0 !important;color:#a9b4e0 !important}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--marker);color:var(--cover);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:14px;flex:none}
+.user-card .n{font-weight:600;font-size:14px;line-height:1.2}
+.user-card .c{font-size:12px;color:#a9b4e0}
+
+/* asosiy maydon — katakli varaq, chapda qizil hoshiya chizig'i */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;
+  background-color:var(--page);
+  background-image:linear-gradient(90deg,transparent 16px,rgba(217,43,58,.6) 16px,rgba(217,43,58,.6) 18px,transparent 18px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:100% 100%,22px 22px,22px 22px;background-attachment:local,local,local}
+.topbar{display:flex;align-items:center;gap:14px;padding:22px 36px 18px 40px;position:sticky;top:0;z-index:30;background:rgba(238,242,248,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-2)}
+.topbar h1{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.2px;line-height:1.2}
+.topbar .crumb{font-size:12.5px;color:var(--ink-3);margin-bottom:3px}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.demo-pill{display:inline-flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink-2);border:1px solid var(--line);font-size:12.5px;font-weight:600;padding:6px 12px 6px 10px;border-radius:30px}
+.demo-pill i{width:8px;height:8px;border-radius:50%;background:var(--amber);display:block}
+.icon-btn{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);color:var(--ink-2)}
+.icon-btn:hover{border-color:var(--blue);color:var(--blue)}
+.menu-btn{display:none}
+.content{padding:22px 36px 48px 40px;max-width:1340px;width:100%}
+.view{display:none}
+.view.active{display:block;animation:sheetIn .35s ease both}
+@keyframes sheetIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ============================================================ components */
+.grid{display:grid;gap:18px}
+.g-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;box-shadow:var(--shadow-sm)}
+.card.hover{transition:border-color .2s,box-shadow .2s}
+.card.hover:hover{border-color:var(--blue-100);box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.card-h h3{font-size:16.5px;font-weight:650;letter-spacing:-.1px}
+.card-h .sub{font-size:13px;color:var(--ink-3);margin-top:2px}
+.muted{color:var(--ink-3)}
+.small{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;padding:10px 17px;border-radius:8px;transition:background .15s,border-color .15s,color .15s,transform .1s;white-space:nowrap;border:1px solid transparent}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 2px 0 var(--blue-600)}
+.btn-primary:hover{background:var(--blue-600)}
+.btn-ghost{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn-soft{background:var(--blue-50);color:var(--blue)}
+.btn-soft:hover{background:var(--blue-100)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:7px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--blue-50);color:var(--blue);line-height:1.5}
+.tag.violet{background:var(--violet-50);color:var(--violet)}
+.tag.green{background:var(--green-50);color:var(--green)}
+.tag.red{background:var(--red-50);color:var(--red)}
+.tag.amber{background:var(--amber-50);color:#9a5f0c}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:7px}
+.input,.select,.textarea{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:11px 13px;outline:none;transition:border .15s,box-shadow .15s}
+.input:hover,.select:hover,.textarea:hover{border-color:#bfc9dc}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,58,168,.14)}
+/* savol maydoni — chiziqli daftar varag'i */
+.textarea{min-height:118px;resize:vertical;line-height:28px;padding-top:9px;
+  background-image:linear-gradient(transparent 27px,var(--line-2) 27px);background-size:100% 28px;background-attachment:local}
+.select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234b5568' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px}
+.progress{height:6px;background:var(--line-2);border-radius:6px;overflow:hidden}
+.progress > i{display:block;height:100%;background:var(--blue);border-radius:6px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.empty{text-align:center;padding:36px 16px;color:var(--ink-3)}
+.empty .icon{width:38px;height:38px;stroke:var(--blue-100);margin-bottom:10px}
+.demo-note{display:flex;gap:10px;align-items:flex-start;background:var(--amber-50);border:1px solid #efd9b0;color:#6e4508;border-radius:8px;padding:11px 14px;font-size:13.5px;line-height:1.5}
+.demo-note .icon{stroke:var(--amber);width:18px;height:18px;margin-top:2px}
+
+/* ============================================================ dashboard */
+.hero{background:var(--cover);border-radius:var(--r-lg);padding:30px 34px;color:#fff;position:relative;overflow:hidden;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px}
+.hero-in{position:relative;z-index:1;display:flex;justify-content:space-between;gap:28px;align-items:center;flex-wrap:wrap}
+.hero h2{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:-.4px;line-height:1.15;margin-bottom:10px}
+.hero p{color:#c6cff2;max-width:540px;font-size:15.5px}
+.hero .btn{background:#fff;color:var(--cover);box-shadow:none}
+.hero .btn:hover{background:#eef2ff}
+.hero .btn.outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.hero .btn.outline:hover{background:rgba(255,255,255,.08)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+/* o'qish seriyasi — daftar varag'iga yopishtirilgan stiker */
+.hero-stat{background:var(--marker);color:var(--cover);border-radius:6px;padding:16px 20px 14px;min-width:180px;transform:rotate(2deg);box-shadow:0 10px 18px -8px rgba(0,0,0,.45)}
+.hero-stat b{font-family:var(--display);font-size:30px;font-weight:700;display:block;line-height:1.1}
+.hero-stat span{font-size:13px;font-weight:500}
+.stat{display:flex;gap:14px;align-items:flex-start}
+.stat-ic{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+.stat-ic .icon{width:20px;height:20px}
+.stat .v{font-family:var(--display);font-size:26px;font-weight:600;line-height:1.15;letter-spacing:-.4px}
+.stat .l{font-size:13px;color:var(--ink-2);font-weight:500;margin-top:2px}
+.stat .d{font-size:12px;font-weight:600;margin-top:5px}
+.ic-blue{background:var(--blue-50);color:var(--blue);border-color:transparent} .ic-violet{background:var(--violet-50);color:var(--violet);border-color:transparent} .ic-green{background:var(--green-50);color:var(--green);border-color:transparent} .ic-amber{background:var(--amber-50);color:var(--amber);border-color:transparent}
+.ring-wrap{display:flex;align-items:center;gap:26px}
+.ring{position:relative;width:150px;height:150px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .ring-txt b{font-family:var(--display);font-size:28px;font-weight:600;display:block;line-height:1}
+.ring .ring-txt span{font-size:12px;color:var(--ink-3);font-weight:500}
+.ring circle{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.subj-row{display:grid;grid-template-columns:110px 1fr 46px;gap:12px;align-items:center;margin-bottom:14px;font-size:13.5px;font-weight:500}
+.subj-row .pct{text-align:right;color:var(--ink);font-weight:600}
+.module{display:flex;flex-direction:column;gap:10px;text-align:left;cursor:pointer;width:100%}
+.module .stat-ic{width:42px;height:42px}
+.module h4{font-size:15.5px;font-weight:650}
+.module p{font-size:13px;color:var(--ink-3)}
+.module .go{margin-top:auto;font-size:13px;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:6px}
+.activity{display:flex;flex-direction:column}
+.act{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.act:last-child{border:none}
+.act .dot{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;flex:none}
+.act .t{font-weight:600;font-size:14px}
+.act .s{font-size:12.5px;color:var(--ink-3)}
+.act .sc{margin-left:auto;font-family:var(--display);font-weight:600;font-size:14px}
+.reco{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--marker);border-radius:var(--r);padding:16px 18px}
+.reco .stat-ic{background:#fff8cf;color:#8a6a00;border-color:transparent}
+
+/* ============================================================ AI teacher */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:500;padding:7px 12px;border-radius:20px;background:var(--paper);border:1px solid var(--line);color:var(--ink-2);transition:border-color .15s,color .15s,background .15s}
+.chip:hover,.chip.on{border-color:var(--blue);color:var(--blue);background:var(--blue-50)}
+.answer{animation:fadeUp .35s ease both}
+.answer-head{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.answer-head b{font-weight:650}
+.bot{width:40px;height:40px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+.bot .icon{stroke:#fff;width:19px;height:19px}
+.a-sec{margin-top:20px}
+.a-sec h5{font-size:14px;font-weight:650;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.a-sec h5 .icon{stroke:var(--blue)}
+.a-sec p{max-width:72ch}
+.steps{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:0;border-left:2px solid var(--blue-100);margin-left:13px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:8px 0 8px 0;margin-left:-14px;max-width:76ch}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--paper);border:2px solid var(--blue);color:var(--blue);font-weight:700;font-size:12.5px;display:grid;place-items:center;flex:none}
+.steps li span{padding-top:2px}
+/* misol — chiziqli varaqdagi yozuv */
+.example{background:var(--paper);color:var(--blue-600);border:1px solid var(--line);border-left:3px solid rgba(217,43,58,.5);border-radius:6px;padding:6px 16px 6px 18px;font-size:15px;font-weight:500;white-space:pre-wrap;line-height:30px;
+  background-image:linear-gradient(transparent 29px,var(--line-2) 29px);background-size:100% 30px;background-position:0 6px}
+.check{border:1px dashed var(--violet);background:var(--violet-50);border-radius:8px;padding:14px 16px}
+.check details summary{cursor:pointer;font-weight:600;color:var(--violet);margin-top:8px}
+.typing{display:flex;gap:6px;padding:8px 0}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:blink 1.2s infinite both}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.history-q{display:flex;flex-direction:column;gap:6px}
+.hq{display:flex;gap:10px;align-items:center;padding:9px 11px;border-radius:8px;border:1px solid var(--line-2);font-size:13.5px;text-align:left;width:100%}
+.hq:hover{border-color:var(--blue-100);background:var(--sheet-2)}
+.demo-pill.ok{color:var(--green);border-color:#bfe3d1}.demo-pill.ok i{background:var(--green);box-shadow:0 0 0 3px rgba(19,137,95,.15)}
+.demo-pill.err{color:var(--red);border-color:#f1c3c8}.demo-pill.err i{background:var(--red)}
+.demo-pill.wait{color:var(--blue);border-color:var(--blue-100)}.demo-pill.wait i{background:var(--blue);animation:blink 1.2s infinite both}
+.demo-note.ok{background:var(--green-50);border-color:#bfe3d1;color:#0d5a3f}.demo-note.ok .icon{stroke:var(--green)}
+.demo-note.err{background:var(--red-50);border-color:#f1c3c8;color:#8a1c27}.demo-note.err .icon{stroke:var(--red)}
+.conv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.thread{display:flex;flex-direction:column;gap:24px}
+.turn+.turn{border-top:1px solid var(--line-2);padding-top:24px}
+.q-bubble{align-self:flex-end;margin-left:auto;max-width:80%;background:var(--blue);color:#fff;padding:10px 15px;border-radius:14px 14px 3px 14px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.q-row{display:flex;flex-direction:column;align-items:flex-end;gap:5px;margin-bottom:16px}
+.q-meta{font-size:11.5px;color:var(--ink-3)}
+.err-card{border:1px solid #f1c3c8;border-left:4px solid var(--red);background:var(--paper);color:var(--ink);border-radius:8px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;animation:fadeUp .3s ease both}
+.err-card .icon{stroke:var(--red);flex:none;margin-top:2px}
+.err-card b{display:block;margin-bottom:3px;color:var(--red);font-weight:650}
+.err-card .hint{color:var(--ink-2);font-size:13.5px;margin-top:4px}
+.err-card .code{font-size:12px;color:var(--ink-3);margin-top:6px}
+
+/* ============================================================ quiz — javoblar varaqasi */
+.q-setup{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;align-items:end}
+.q-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:12px;flex-wrap:wrap}
+.q-top .small b{font-family:var(--display);font-weight:600}
+.q-text{font-size:22px;font-weight:600;line-height:1.45;letter-spacing:-.2px;margin:22px 0 22px;max-width:62ch}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;padding:13px 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper);text-align:left;font-size:15.5px;font-weight:500;transition:border-color .15s,background .15s;width:100%}
+.opt:hover:not([disabled]){border-color:var(--blue);background:var(--blue-50)}
+.opt:hover:not([disabled]) .k{border-color:var(--blue);color:var(--blue)}
+.opt .k{width:30px;height:30px;border-radius:50%;background:var(--paper);border:1.5px solid #b9c3d6;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none;color:var(--ink-2);transition:.15s}
+.opt.correct{border-color:var(--green);background:var(--green-50)}
+.opt.correct .k{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.wrong{border-color:var(--red);background:var(--red-50)}
+.opt.wrong .k{background:var(--red);color:#fff;border-color:var(--red)}
+.opt.wrong span:last-child{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.opt[disabled]{cursor:default}
+.opt[disabled]:not(.correct):not(.wrong){opacity:.6}
+.feedback{margin-top:16px;border-radius:8px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;animation:fadeUp .3s ease both;border:1px solid transparent}
+.feedback.ok{background:var(--green-50);color:#0d5a3f;border-color:#bfe3d1}
+.feedback.no{background:var(--paper);color:var(--ink);border-color:#f1c3c8;border-left:4px solid var(--red)}
+.feedback.no b{color:var(--red)}
+.feedback b{display:block;margin-bottom:2px;font-weight:650}
+.result-hero{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.result-hero h2{font-family:var(--display);font-weight:600;letter-spacing:-.3px}
+/* o'qituvchining qizil ruchkadagi bahosi */
+.mark{font-family:var(--hand);color:var(--red);font-size:76px;font-weight:700;line-height:1;width:104px;height:104px;display:grid;place-items:center;flex:none;position:relative;transform:rotate(-8deg);animation:markIn .5s .2s cubic-bezier(.2,.9,.3,1.3) both}
+.mark::before{content:"";position:absolute;inset:6px;border:3px solid var(--red);border-radius:52% 46% 55% 44%/48% 55% 45% 52%;opacity:.85;transform:rotate(14deg)}
+.mark small{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%) rotate(4deg);font-size:22px;white-space:nowrap}
+@keyframes markIn{from{opacity:0;transform:rotate(-8deg) scale(1.6)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
+.review{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.rv{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--paper)}
+.rv .rq{font-weight:600;margin-bottom:6px;display:flex;gap:8px;align-items:flex-start}
+.rv .ra{font-size:13.5px;color:var(--ink-2)}
+.rv .ra b{color:var(--ink)}
+
+/* ============================================================ mistakes / plan / progress */
+.weak{display:flex;flex-direction:column;gap:10px}
+.weak-item{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:13px 15px;border:1px solid var(--line);border-radius:8px}
+.weak-item .progress{grid-column:1/-1}
+.mistake{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:16px 18px;background:var(--paper)}
+.mistake + .mistake{margin-top:12px}
+.mistake .mq{font-weight:600;margin:6px 0 10px;font-size:15.5px}
+.mistake .row{display:grid;grid-template-columns:120px 1fr;gap:6px 10px;font-size:13.5px}
+.mistake .why{margin-top:12px;background:var(--sheet-2);border-radius:6px;padding:11px 13px;font-size:13.5px;color:var(--ink-2)}
+.task{display:flex;gap:14px;align-items:center;padding:13px 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper);transition:background .15s}
+.task + .task{margin-top:8px}
+.task.done{background:var(--sheet-2)}
+.task.done .tt{text-decoration:line-through;text-decoration-color:var(--green);color:var(--ink-3)}
+.cb{width:24px;height:24px;border-radius:6px;border:1.5px solid #b9c3d6;display:grid;place-items:center;flex:none;transition:.15s;background:var(--paper)}
+.cb:hover{border-color:var(--blue)}
+.cb .icon{width:15px;height:15px;stroke:#fff;opacity:0;stroke-width:2.6}
+.task.done .cb{background:var(--green);border-color:var(--green)}
+.task.done .cb .icon{opacity:1}
+.task .tt{font-weight:600;font-size:14.5px}
+.task .ts{font-size:12.5px;color:var(--ink-3)}
+.task .ta{margin-left:auto;display:flex;gap:8px;align-items:center}
+.day-group h4{font-size:14px;font-weight:650;color:var(--ink);margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line-2)}
+.day-group:first-child h4{margin-top:0}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12.5px;color:var(--ink-3);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid var(--line-2)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--sheet-2)}
+.table-wrap{overflow-x:auto}
+
+/* ============================================================ modal + toast */
+.overlay{position:fixed;inset:0;background:rgba(23,38,110,.4);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.overlay.show{display:flex;animation:sheetIn .2s ease both}
+.modal{background:var(--paper);border-radius:var(--r-lg);padding:26px 28px;width:100%;max-width:560px;max-height:88vh;overflow:auto;box-shadow:var(--shadow-lg);border-top:4px solid var(--blue)}
+.modal h3{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:8px;letter-spacing:-.2px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.toasts{position:fixed;right:22px;bottom:22px;display:flex;flex-direction:column;gap:10px;z-index:120}
+.toast{background:var(--cover);color:#fff;padding:12px 16px;border-radius:8px;font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);display:flex;gap:10px;align-items:center;animation:fadeUp .3s ease both;max-width:340px}
+.toast .icon{stroke:var(--marker)}
+.backdrop{display:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+
+/* ============================================================ responsive */
+@media (max-width:1180px){.g-4{grid-template-columns:repeat(2,minmax(0,1fr))}.g-main{grid-template-columns:1fr}.q-setup{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;transform:translateX(-105%);box-shadow:var(--shadow-lg)}
+  .sidebar.open{transform:none}
+  .backdrop.show{display:block;position:fixed;inset:0;background:rgba(23,38,110,.35);z-index:35}
+  .menu-btn{display:grid}
+  .main{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+  .topbar{padding:14px 18px}
+  .content{padding:16px 18px 32px}
+  .g-3,.g-2{grid-template-columns:1fr}
+  .demo-pill span{display:none}
+  .demo-pill{padding:8px}
+}
+@media (max-width:560px){
+  #askGrid{grid-template-columns:1fr !important}
+  .g-4{grid-template-columns:1fr 1fr;gap:12px}
+  .card{padding:16px}
+  .hero{padding:24px 22px}
+  .hero h2{font-size:23px}
+  .hero-stat{transform:rotate(1deg)}
+  .stat{flex-direction:column;gap:8px}
+  .stat .v{font-size:22px}
+  .q-setup{grid-template-columns:1fr}
+  .ring-wrap{flex-direction:column;align-items:flex-start}
+  .topbar h1{font-size:18px}
+  .topbar .crumb{display:none}
+  .q-text{font-size:18px}
+  .mistake .row{grid-template-columns:1fr}
+  .mark{width:84px;height:84px;font-size:62px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 17h5"/><circle cx="12" cy="3.5" r="1"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 14h4M8 17h7"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M19 19v2H6"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-7 0-4.5-4-7-5-11-2.5 2-3 4.5-3 6.5C9.5 9 8.5 8 8 6.5 6 8.5 5 11 5 14.5 5 19 8 22 12 22z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L3 9M4 13a8 8 0 0 0 14.6 4.5L21 15"/><path d="M3 4v5h5M21 20v-5h-5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- ======================= SIDEBAR ======================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo"><svg class="icon"><use href="#i-eye"/></svg></div>
+      <div><div class="brand-name">EDUVISION <span>AI</span></div><div class="brand-sub">Shaxsiy ta'lim yordamchisi</div></div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-label">Asosiy</div>
+      <button class="nav-item" data-view="dashboard"><svg class="icon"><use href="#i-home"/></svg>Bosh sahifa</button>
+      <button class="nav-item" data-view="teacher"><svg class="icon"><use href="#i-bot"/></svg>AI O'qituvchi<span class="nav-badge" id="navAiBadge">Gemini</span></button>
+      <button class="nav-item" data-view="quiz"><svg class="icon"><use href="#i-quiz"/></svg>Aqlli test</button>
+      <div class="nav-label">Tahlil va reja</div>
+      <button class="nav-item" data-view="mistakes"><svg class="icon"><use href="#i-search"/></svg>Xatolar tahlili</button>
+      <button class="nav-item" data-view="plan"><svg class="icon"><use href="#i-plan"/></svg>Shaxsiy reja</button>
+      <button class="nav-item" data-view="progress"><svg class="icon"><use href="#i-chart"/></svg>Rivojlanish</button>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="user-card" type="button" data-action="edit-profile">
+        <div class="avatar" id="avatar">A</div>
+        <div><div class="n" id="userName">Aziza Karimova</div><div class="c" id="userClass">8-“B” sinf o'quvchisi</div></div>
+        <svg class="icon" style="margin-left:auto;color:var(--ink-3)"><use href="#i-edit"/></svg>
+      </button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- ======================= MAIN ======================= -->
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="Menyu"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <div>
+        <div class="crumb" id="crumb">EDUVISION AI / Bosh sahifa</div>
+        <h1 id="pageTitle">Bosh sahifa</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="demo-pill wait" id="statusPill" title="AI holati"><i></i><span>Tekshirilmoqda...</span></div>
+        <button class="icon-btn" type="button" data-go="quiz" title="Yangi test"><svg class="icon"><use href="#i-play"/></svg></button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <section class="view" id="view-dashboard">
+        <div class="hero">
+          <div class="hero-in">
+            <div>
+              <h2 id="welcome">Xush kelibsiz!</h2>
+              <p id="welcomeSub">Bugun ham bilimingizni bir qadam oldinga suramiz.</p>
+              <div class="hero-actions">
+                <button class="btn" type="button" data-go="quiz"><svg class="icon"><use href="#i-play"/></svg>Testni boshlash</button>
+                <button class="btn outline" type="button" data-go="teacher"><svg class="icon"><use href="#i-bot"/></svg>AI O'qituvchidan so'rash</button>
+              </div>
+            </div>
+            <div class="hero-stat"><b id="heroStreak">0 kun</b><span>ketma-ket o'qish seriyasi</span></div>
+          </div>
+        </div>
+
+        <div class="grid g-4" style="margin-top:20px" id="statCards"></div>
+
+        <div class="grid g-main" style="margin-top:20px">
+          <div class="card">
+            <div class="card-h"><div><h3>O'quv jarayoni</h3><div class="sub">Umumiy o'zlashtirish va fanlar bo'yicha natija</div></div><button class="btn btn-ghost btn-sm" type="button" data-go="progress">Batafsil</button></div>
+            <div class="ring-wrap">
+              <div class="ring" id="mainRing"></div>
+              <div style="flex:1;width:100%" id="subjectBars"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><div><h3>So'nggi faollik</h3><div class="sub">Oxirgi testlar</div></div></div>
+            <div class="activity" id="recent"></div>
+          </div>
+        </div>
+
+        <div class="reco" style="margin-top:20px" id="dashReco"></div>
+
+        <h3 style="margin:28px 0 14px;font-size:17px">Modullar</h3>
+        <div class="grid g-3" id="modules"></div>
+      </section>
+
+      <!-- ===================== AI TEACHER ===================== -->
+      <section class="view" id="view-teacher">
+        <div class="grid g-main">
+          <div>
+            <div class="card">
+              <div class="card-h"><div><h3>Savolingizni yozing</h3><div class="sub">Tushunmagan mavzuingizni oddiy so'zlar bilan so'rang</div></div><span class="tag violet" id="tutorTag">Gemini AI</span></div>
+              <div class="grid" style="grid-template-columns:1.3fr .8fr 1fr;gap:14px" id="askGrid">
+                <div class="field"><label for="askSubject">Fan</label><select class="select" id="askSubject"></select></div>
+                <div class="field"><label for="askGrade">Sinf</label><select class="select" id="askGrade"></select></div>
+                <div class="field"><label for="askLevel">Tushuntirish darajasi</label><select class="select" id="askLevel"><option value="simple">Oddiy (boshlovchi)</option><option value="normal" selected>O'rta</option><option value="deep">Chuqur</option></select></div>
+              </div>
+              <div class="field" style="margin-top:14px"><label for="askInput">Savol</label><textarea class="textarea" id="askInput" placeholder="Masalan: Kasrlarni qanday qo'shaman?  (Ctrl + Enter — yuborish)" maxlength="2000"></textarea></div>
+              <div style="margin-top:12px" class="chips" id="askChips"></div>
+              <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center">
+                <button class="btn btn-primary" type="button" id="askBtn"><svg class="icon"><use href="#i-send"/></svg>Tushuntirib ber</button>
+                <button class="btn btn-ghost" type="button" id="askClear">Tozalash</button>
+                <span class="small muted" id="askCount"></span>
+              </div>
+            </div>
+            <div class="card" style="margin-top:20px" id="answerCard">
+              <div class="empty"><svg class="icon"><use href="#i-bot"/></svg><div>Savol bering — tushuntirish shu yerda paydo bo'ladi.<br><span class="small">Keyingi savollaringizda AI oldingi gaplaringizni eslab qoladi.</span></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-h"><h3>Qanday ishlaydi?</h3></div>
+              <div class="demo-note" id="tutorNote"><svg class="icon"><use href="#i-info"/></svg><div>AI holati tekshirilmoqda...</div></div>
+              <ul style="margin:16px 0 0 18px;color:var(--ink-2);font-size:14px;display:flex;flex-direction:column;gap:6px">
+                <li>Oddiy tushuntirish — sinfingizga mos</li><li>Bosqichma-bosqich yechim</li><li>Aniq misol</li><li>O'zingizni tekshirish uchun savol</li><li>Suhbat davomida oldingi savollarni eslab qoladi</li>
+              </ul>
+            </div>
+            <div class="card" style="margin-top:20px">
+              <div class="card-h"><h3>Oldingi savollar</h3><button class="btn btn-ghost btn-sm" type="button" id="askHistClear">Tozalash</button></div>
+              <div class="history-q" id="askHistory"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== QUIZ ===================== -->
+      <section class="view" id="view-quiz">
+        <div class="card" id="quizSetup">
+          <div class="card-h"><div><h3>Yangi test yaratish</h3><div class="sub" id="qSetupSub">Fan va mavzuni tanlang — Gemini har safar yangi savollar tuzadi</div></div><span class="tag violet" id="qSourceTag">Gemini AI · zaxira bazada <span id="bankCount" style="margin-left:4px"></span> savol</span></div>
+          <div class="q-setup">
+            <div class="field"><label for="qSubject">Fan</label><select class="select" id="qSubject"></select></div>
+            <div class="field"><label for="qTopic">Mavzu</label><select class="select" id="qTopic"></select></div>
+            <div class="field"><label for="qCount">Savollar soni</label><select class="select" id="qCount"><option value="4">4 ta savol</option><option value="6">6 ta savol</option><option value="8">8 ta savol</option><option value="10">10 ta savol</option></select></div>
+            <button class="btn btn-primary" type="button" id="qStart"><svg class="icon"><use href="#i-spark"/></svg>Test yaratish</button>
+          </div>
+        </div>
+        <div id="quizArea" style="margin-top:20px"></div>
+      </section>
+
+      <!-- ===================== MISTAKES ===================== -->
+      <section class="view" id="view-mistakes">
+        <div class="grid g-4" id="mStats"></div>
+        <div class="grid g-main" style="margin-top:20px">
+          <div class="card">
+            <div class="card-h"><div><h3>Xatolar va ularning sababi</h3><div class="sub">Har bir xato javob nima uchun noto'g'ri ekanligi</div></div>
+              <select class="select" id="mFilter" style="width:auto;min-width:170px;padding:9px 34px 9px 12px;font-size:13.5px"></select></div>
+            <div id="mList"></div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-h"><div><h3>Zaif mavzular</h3><div class="sub">To'g'ri javoblar ulushi bo'yicha</div></div></div>
+              <div class="weak" id="weakList"></div>
+            </div>
+            <div class="card" style="margin-top:20px">
+              <div class="card-h"><h3>Keyingi qadam</h3></div>
+              <div id="nextSteps"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PLAN ===================== -->
+      <section class="view" id="view-plan">
+        <div class="grid g-main">
+          <div class="card">
+            <div class="card-h"><div><h3>Shaxsiy o'quv rejangiz</h3><div class="sub" id="planSub">Test natijalaringiz asosida tuzilgan</div></div>
+              <button class="btn btn-soft btn-sm" type="button" id="planRegen"><svg class="icon"><use href="#i-refresh"/></svg>Rejani yangilash</button></div>
+            <div id="planList"></div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-h"><h3>Reja bajarilishi</h3></div>
+              <div class="ring-wrap" style="flex-direction:column;align-items:center;text-align:center">
+                <div class="ring" id="planRing"></div>
+                <div class="small muted" id="planRingTxt"></div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:20px">
+              <div class="card-h"><h3>Reja qanday tuziladi?</h3></div>
+              <p class="small" style="color:var(--ink-2)">Natijasi 75% dan past bo'lgan mavzular "zaif" deb belgilanadi. Har bir zaif mavzu uchun 4 ta vazifa beriladi: nazariyani takrorlash, AI O'qituvchidan tushuntirish so'rash, mashq qilish va qayta test topshirish. Eng past natijali mavzu birinchi turadi.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PROGRESS ===================== -->
+      <section class="view" id="view-progress">
+        <div class="grid g-4" id="pStats"></div>
+        <div class="grid g-2" style="margin-top:20px">
+          <div class="card"><div class="card-h"><div><h3>Natijalar dinamikasi</h3><div class="sub">Oxirgi 10 ta test, %</div></div></div><div id="lineChart"></div></div>
+          <div class="card"><div class="card-h"><div><h3>Fanlar kesimida</h3><div class="sub">O'rtacha natija, %</div></div></div><div id="barChart"></div></div>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <div class="card-h"><div><h3>Testlar tarixi</h3><div class="sub">Brauzeringizda (localStorage) saqlanadi</div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-ghost btn-sm" type="button" data-action="reset-demo"><svg class="icon"><use href="#i-refresh"/></svg>Demo ma'lumotlarni tiklash</button>
+              <button class="btn btn-danger btn-sm" type="button" data-action="clear-all"><svg class="icon"><use href="#i-trash"/></svg>Hammasini tozalash</button>
+            </div></div>
+          <div class="table-wrap" id="histTable"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- modal + toasts -->
+<div class="overlay" id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   1. CONFIG — the one place to switch the AI from demo to a real API
+   ===================================================================== */
+const CONFIG = {
+  AI_MODE: "api",                  // "api" = haqiqiy Gemini (server orqali). "demo" faqat qo'lda yoqilsa ishlaydi.
+  API_ENDPOINT: "/api/tutor",       // O'Z serverimiz. API kalit faqat serverda (.env) — bu faylda kalit YO'Q.
+  HEALTH_ENDPOINT: "/api/health",
+  API_TIMEOUT_MS: 60000,
+  STORAGE_KEY: "eduvision_ai_v1",
+  WEAK_THRESHOLD: 75               // % below which a topic counts as weak
+};
+
+/* =====================================================================
+   2. SAMPLE EDUCATIONAL DATA — subjects, topics, question bank
+   Each question: q, o (4 options), a (index of correct), e (why correct),
+   w (why each wrong option is wrong; null for the correct one)
+   ===================================================================== */
+const SUBJECTS = {
+  math: { name: "Matematika", color: "#1f3aa8", topics: {
+    fractions: "Oddiy kasrlar", equations: "Chiziqli tenglamalar" } },
+  physics: { name: "Fizika", color: "#5b3fd9", topics: {
+    motion: "Harakat va tezlik", newton: "Nyuton qonunlari" } },
+  english: { name: "Ingliz tili", color: "#13895f", topics: {
+    present: "Present Simple", past: "Past Simple" } },
+  biology: { name: "Biologiya", color: "#c9821a", topics: {
+    cell: "Hujayra tuzilishi", body: "Inson organizmi" } }
+};
+
+const BANK = [
+  // ---------- Matematika: kasrlar
+  { id:"m1", s:"math", t:"fractions", q:"1/2 + 1/3 nechaga teng?", o:["2/5","5/6","1/6","2/6"], a:1,
+    e:"Umumiy maxraj 6: 1/2 = 3/6, 1/3 = 2/6. Demak 3/6 + 2/6 = 5/6.",
+    w:["Surat va maxrajlarni alohida qo'shib bo'lmaydi (1+1)/(2+3) — bu keng tarqalgan xato.",null,"1/6 — bu 1/2 · 1/3 ko'paytmasi, yig'indi emas.","Maxraj to'g'ri topilgan, lekin suratlar 3/6 va 2/6 ga keltirilmagan."] },
+  { id:"m2", s:"math", t:"fractions", q:"3/4 kasr o'nli kasr ko'rinishida qanday yoziladi?", o:["0,34","0,75","0,43","7,5"], a:1,
+    e:"3 ni 4 ga bo'lamiz: 3 : 4 = 0,75.",
+    w:["Surat va maxraj raqamlarini yonma-yon yozish — noto'g'ri usul.",null,"Raqamlar teskari tartibda yozilgan.","Vergul noto'g'ri joyda: 7,5 — bu 30/4 ga teng."] },
+  { id:"m3", s:"math", t:"fractions", q:"2/3 · 3/5 ko'paytmasini toping.", o:["5/8","2/5","6/8","9/10"], a:1,
+    e:"Suratlarni va maxrajlarni ko'paytiramiz: (2·3)/(3·5) = 6/15 = 2/5.",
+    w:["Bu suratlar va maxrajlarning yig'indisi, ko'paytma emas.",null,"Surat to'g'ri ko'paytirilgan, maxraj esa qo'shilgan.","2/3 ni 3/2 ga almashtirib, bo'lish amali bajarilgan."] },
+  { id:"m4", s:"math", t:"fractions", q:"Qaysi kasr eng katta?", o:["3/8","2/5","1/2","4/9"], a:2,
+    e:"O'nli ko'rinishda: 3/8 = 0,375; 2/5 = 0,4; 1/2 = 0,5; 4/9 ≈ 0,44. Eng kattasi 1/2.",
+    w:["3/8 = 0,375 — eng kichiklaridan biri.","2/5 = 0,4, bu 0,5 dan kichik.",null,"4/9 ≈ 0,44 — katta surat har doim katta kasr degani emas."] },
+  // ---------- Matematika: tenglamalar
+  { id:"m5", s:"math", t:"equations", q:"2x + 5 = 13 tenglamani yeching.", o:["x = 4","x = 9","x = 6,5","x = 3"], a:0,
+    e:"5 ni o'ngga o'tkazamiz: 2x = 8, keyin 2 ga bo'lamiz: x = 4.",
+    w:[null,"5 ayirilmagan, faqat 13 − 4 qilingan.","13 to'g'ridan-to'g'ri 2 ga bo'lingan, 5 hisobga olinmagan.","Tekshiring: 2·3 + 5 = 11 ≠ 13."] },
+  { id:"m6", s:"math", t:"equations", q:"3(x − 2) = 12 bo'lsa, x nechaga teng?", o:["x = 6","x = 2","x = 4","x = 14/3"], a:0,
+    e:"Ikkala tomonni 3 ga bo'lamiz: x − 2 = 4, demak x = 6.",
+    w:[null,"x − 2 = 4 dan keyin 2 qo'shish o'rniga ayirilgan.","Bu x − 2 ning qiymati, x ning o'zi emas.","Qavs ochilmagan: 3x − 2 = 12 deb noto'g'ri hisoblangan."] },
+  { id:"m7", s:"math", t:"equations", q:"x / 4 = 7 tenglamaning ildizi qaysi?", o:["28","11","1,75","3"], a:0,
+    e:"Ikkala tomonni 4 ga ko'paytiramiz: x = 7 · 4 = 28.",
+    w:[null,"4 qo'shilgan, aslida ko'paytirish kerak edi.","7 ni 4 ga bo'lish — teskari amal noto'g'ri tanlangan.","4 ayirilgan, bu ham teskari amal emas."] },
+  { id:"m8", s:"math", t:"equations", q:"5x − 3 = 2x + 9 tenglamani yeching.", o:["x = 4","x = 2","x = 3","x = 6"], a:0,
+    e:"x larni bir tomonga yig'amiz: 5x − 2x = 9 + 3, ya'ni 3x = 12, x = 4.",
+    w:[null,"Ishoralar o'zgartirilmasdan ko'chirilgan: 3x = 6.","Tekshiring: 5·3 − 3 = 12, 2·3 + 9 = 15 — teng emas.","12 ni 2 ga bo'lingan, lekin x oldida 3 turibdi."] },
+  // ---------- Fizika: harakat
+  { id:"p1", s:"physics", t:"motion", q:"Avtomobil 2 soatda 120 km yo'l bosdi. Uning o'rtacha tezligi qancha?", o:["60 km/soat","240 km/soat","122 km/soat","30 km/soat"], a:0,
+    e:"v = s / t = 120 km : 2 soat = 60 km/soat.",
+    w:[null,"Yo'l vaqtga ko'paytirilgan, bo'lish kerak edi.","Yo'l va vaqt qo'shilgan — bunday formula yo'q.","Vaqt 4 soat deb olingan."] },
+  { id:"p2", s:"physics", t:"motion", q:"Xalqaro birliklar tizimida (SI) tezlik birligi qaysi?", o:["m/s","km/soat","m","N"], a:0,
+    e:"SI da uzunlik metrda, vaqt sekundda o'lchanadi, shuning uchun tezlik m/s.",
+    w:[null,"km/soat keng qo'llanadi, lekin SI birligi emas.","Metr — uzunlik birligi.","Nyuton — kuch birligi."] },
+  { id:"p3", s:"physics", t:"motion", q:"Jism 10 m/s tezlik bilan 5 s harakatlandi. U qancha masofa bosib o'tdi?", o:["50 m","2 m","15 m","0,5 m"], a:0,
+    e:"s = v · t = 10 m/s · 5 s = 50 m.",
+    w:[null,"Tezlik vaqtga bo'lingan.","Tezlik va vaqt qo'shilgan.","Vaqt tezlikka bo'lingan."] },
+  { id:"p4", s:"physics", t:"motion", q:"Tezlanish formulasini ko'rsating.", o:["a = (v − v₀) / t","a = v · t","a = s / t","a = m · g"], a:0,
+    e:"Tezlanish — tezlikning vaqt birligidagi o'zgarishi: a = (v − v₀) / t.",
+    w:[null,"v · t — bu masofa formulasi.","s / t — bu o'rtacha tezlik.","m · g — og'irlik kuchi formulasi."] },
+  // ---------- Fizika: Nyuton
+  { id:"p5", s:"physics", t:"newton", q:"Massasi 2 kg bo'lgan jismga 3 m/s² tezlanish berish uchun qancha kuch kerak?", o:["6 N","5 N","1,5 N","0,67 N"], a:0,
+    e:"Nyutonning ikkinchi qonuni: F = m · a = 2 kg · 3 m/s² = 6 N.",
+    w:[null,"Massa va tezlanish qo'shilgan.","Tezlanish massaga bo'lingan.","Massa tezlanishga bo'lingan."] },
+  { id:"p6", s:"physics", t:"newton", q:"Inersiya qonuni Nyutonning nechanchi qonuni?", o:["Birinchi","Ikkinchi","Uchinchi","Butun olam tortishish qonuni"], a:0,
+    e:"Birinchi qonun: tashqi kuch ta'sir qilmasa, jism tinch yoki to'g'ri chiziqli tekis harakatini saqlaydi.",
+    w:[null,"Ikkinchi qonun kuch, massa va tezlanish bog'lanishi (F = ma).","Uchinchi qonun — ta'sir va aks ta'sir.","Bu alohida qonun, inersiya bilan bog'liq emas."] },
+  { id:"p7", s:"physics", t:"newton", q:"\"Ta'sir kuchi aks ta'sir kuchiga teng va qarama-qarshi yo'nalgan\" — bu qaysi qonun?", o:["Nyutonning 3-qonuni","Nyutonning 1-qonuni","Arximed qonuni","Om qonuni"], a:0,
+    e:"Nyutonning uchinchi qonuni: ikki jism bir-biriga son jihatdan teng, yo'nalishi qarama-qarshi kuchlar bilan ta'sir qiladi.",
+    w:[null,"Birinchi qonun inersiya haqida.","Arximed qonuni suyuqlikdagi itaruvchi kuch haqida.","Om qonuni elektr toki haqida."] },
+  { id:"p8", s:"physics", t:"newton", q:"Kuchning SI birligi qaysi?", o:["Nyuton (N)","Joul (J)","Vatt (W)","Paskal (Pa)"], a:0,
+    e:"Kuch nyutonlarda o'lchanadi: 1 N = 1 kg · m/s².",
+    w:[null,"Joul — ish va energiya birligi.","Vatt — quvvat birligi.","Paskal — bosim birligi."] },
+  // ---------- Ingliz tili: Present Simple
+  { id:"e1", s:"english", t:"present", q:"She ___ to school every day.", o:["go","goes","going","gone"], a:1,
+    e:"Present Simple'da he/she/it bilan fe'lga -s/-es qo'shiladi: she goes.",
+    w:["\"go\" — I/you/we/they bilan ishlatiladi.",null,"-ing shakli Continuous zamon uchun.","\"gone\" — 3-shakl, Perfect zamonlarda ishlatiladi."] },
+  { id:"e2", s:"english", t:"present", q:"They ___ like coffee.", o:["doesn't","don't","isn't","aren't"], a:1,
+    e:"I/you/we/they bilan inkor shakli: don't + fe'l.",
+    w:["\"doesn't\" faqat he/she/it bilan.",null,"\"isn't\" to be fe'li bilan, \"like\" oddiy fe'l.","\"aren't\" ham to be fe'li — \"like\" bilan ishlatilmaydi."] },
+  { id:"e3", s:"english", t:"present", q:"___ he play football on Sundays?", o:["Do","Does","Is","Are"], a:1,
+    e:"He/she/it bilan so'roq gapda \"Does\" ishlatiladi, fe'l esa -s siz qoladi.",
+    w:["\"Do\" — I/you/we/they bilan.",null,"\"Is\" to be fe'li, oddiy fe'l \"play\" bilan emas.","\"Are\" ham to be fe'li va ko'plik uchun."] },
+  { id:"e4", s:"english", t:"present", q:"Water ___ at 100°C.", o:["boil","boils","is boiling","boiled"], a:1,
+    e:"Umumiy haqiqat va qonuniyatlar Present Simple'da aytiladi: water boils.",
+    w:["\"water\" — u (it), shuning uchun -s qo'shiladi.",null,"Continuous ayni paytdagi jarayon uchun, umumiy fakt uchun emas.","Past Simple o'tgan voqea uchun."] },
+  // ---------- Ingliz tili: Past Simple
+  { id:"e5", s:"english", t:"past", q:"Yesterday I ___ an interesting book.", o:["read","reads","reading","will read"], a:0,
+    e:"\"Yesterday\" — o'tgan zamon belgisi. \"read\" ning o'tgan zamon shakli yozilishi bir xil (o'qilishi /red/).",
+    w:[null,"-s qo'shimchasi Present Simple'ga xos.","-ing shakli yolg'iz kesim bo'la olmaydi.","\"will\" kelasi zamon uchun."] },
+  { id:"e6", s:"english", t:"past", q:"\"go\" fe'lining Past Simple shakli qaysi?", o:["went","goed","gone","going"], a:0,
+    e:"\"go\" — noto'g'ri fe'l: go → went → gone.",
+    w:[null,"Noto'g'ri fe'llarga -ed qo'shilmaydi.","\"gone\" — 3-shakl (Past Participle).","\"going\" — -ing shakli."] },
+  { id:"e7", s:"english", t:"past", q:"She ___ at home last night.", o:["wasn't","weren't","didn't","isn't"], a:0,
+    e:"\"to be\" ning o'tgan zamoni: I/he/she/it — was; inkori wasn't.",
+    w:[null,"\"weren't\" you/we/they bilan ishlatiladi.","\"didn't\" dan keyin fe'l kerak, \"at home\" bilan to be kerak.","\"isn't\" hozirgi zamon, \"last night\" esa o'tgan."] },
+  { id:"e8", s:"english", t:"past", q:"Did you ___ the film?", o:["watched","watch","watching","watches"], a:1,
+    e:"\"Did\" dan keyin fe'l doim 1-shaklda keladi: Did you watch...?",
+    w:["O'tgan zamon \"did\" da ifodalangan, fe'l -ed olmaydi.",null,"-ing shakli \"did\" bilan ishlatilmaydi.","-s qo'shimchasi bu yerda kerak emas."] },
+  // ---------- Biologiya: hujayra
+  { id:"b1", s:"biology", t:"cell", q:"Hujayraning \"energiya stansiyasi\" deb qaysi organoid ataladi?", o:["Mitoxondriya","Ribosoma","Yadro","Vakuola"], a:0,
+    e:"Mitoxondriyada hujayra nafasi jarayonida ATF (energiya) hosil bo'ladi.",
+    w:[null,"Ribosomada oqsil sintezlanadi.","Yadro irsiy axborotni saqlaydi.","Vakuolada hujayra shirasi to'planadi."] },
+  { id:"b2", s:"biology", t:"cell", q:"Fotosintez hujayraning qaysi qismida boradi?", o:["Xloroplast","Mitoxondriya","Yadro","Lizosoma"], a:0,
+    e:"Xloroplastlarda xlorofill bor — u quyosh nurini yutib, fotosintezni amalga oshiradi.",
+    w:[null,"Mitoxondriyada energiya ajraladi, fotosintez emas.","Yadroda irsiy axborot saqlanadi.","Lizosoma moddalarni parchalaydi."] },
+  { id:"b3", s:"biology", t:"cell", q:"Irsiy axborot asosan hujayraning qayerida saqlanadi?", o:["Yadroda","Hujayra devorida","Sitoplazmada","Vakuolada"], a:0,
+    e:"Yadro ichidagi xromosomalarda DNK — irsiy axborot saqlanadi.",
+    w:[null,"Hujayra devori himoya va shakl beradi.","Sitoplazma — ichki muhit, axborot markazi emas.","Vakuola suv va moddalarni saqlaydi."] },
+  { id:"b4", s:"biology", t:"cell", q:"Qaysi tuzilma faqat o'simlik hujayrasida bo'ladi?", o:["Sellyulozali hujayra devori","Hujayra membranasi","Ribosoma","Mitoxondriya"], a:0,
+    e:"Sellyulozadan iborat qattiq hujayra devori o'simliklarga xos; hayvon hujayrasida yo'q.",
+    w:[null,"Membrana barcha hujayralarda bor.","Ribosoma barcha hujayralarda bor.","Mitoxondriya ham o'simlik, ham hayvon hujayrasida bor."] },
+  // ---------- Biologiya: organizm
+  { id:"b5", s:"biology", t:"body", q:"Qonni butun tana bo'ylab haydaydigan organ qaysi?", o:["Yurak","O'pka","Jigar","Buyrak"], a:0,
+    e:"Yurak — mushakli nasos; u qonni tomirlar orqali haydaydi.",
+    w:[null,"O'pka gaz almashinuvi uchun.","Jigar moddalarni zararsizlantiradi.","Buyrak qonni filtrlaydi."] },
+  { id:"b6", s:"biology", t:"body", q:"Kislorod va karbonat angidrid almashinuvi qayerda sodir bo'ladi?", o:["O'pka alveolalarida","Oshqozonda","Yurakda","Ichakda"], a:0,
+    e:"Alveolalar devori juda yupqa — kislorod qonga o'tadi, CO₂ esa chiqariladi.",
+    w:[null,"Oshqozon ovqatni hazm qiladi.","Yurak qonni haydaydi, gaz almashmaydi.","Ichakda ozuqa moddalar so'riladi."] },
+  { id:"b7", s:"biology", t:"body", q:"Eritrotsitlar (qizil qon tanachalari) asosiy vazifasi nima?", o:["Kislorod tashish","Infeksiyaga qarshi kurashish","Qon ivishi","Gormon ishlab chiqarish"], a:0,
+    e:"Eritrotsitlardagi gemoglobin kislorodni biriktirib, to'qimalarga yetkazadi.",
+    w:[null,"Bu leykotsitlar (oq qon tanachalari) vazifasi.","Bu trombotsitlar vazifasi.","Gormonlarni bezlar ishlab chiqaradi."] },
+  { id:"b8", s:"biology", t:"body", q:"Inson tanasidagi eng katta organ qaysi?", o:["Teri","Jigar","O'pka","Miya"], a:0,
+    e:"Teri — yuzasi va massasi bo'yicha eng katta organ; u tanani himoya qiladi.",
+    w:[null,"Jigar eng katta ichki organ, lekin teri undan katta.","O'pka katta, ammo teridan kichik.","Miya teridan ancha kichik."] }
+];
+const BANK_BY_ID = Object.fromEntries(BANK.map(q => [q.id, q]));
+
+/* Prepared explanations for the DEMO AI teacher (keyword matched). */
+const LESSONS = [
+  { s:"math", keys:["kasr","maxraj","surat","fraction"], title:"Oddiy kasrlarni qo'shish",
+    simple:"Kasrlarni qo'shish uchun avval ularni bir xil maxrajga keltirish kerak. Maxraj — butun nechta bo'lakka bo'linganini, surat esa nechta bo'lak olinganini bildiradi.",
+    steps:["Maxrajlarning eng kichik umumiy karralisini toping (umumiy maxraj).","Har bir kasrni umumiy maxrajga keltiring: surat va maxrajni bir xil songa ko'paytiring.","Endi faqat suratlarni qo'shing, maxraj o'zgarmaydi.","Natijani qisqartiring (agar mumkin bo'lsa)."],
+    example:"1/2 + 1/3\nUmumiy maxraj: 6\n1/2 = 3/6,  1/3 = 2/6\n3/6 + 2/6 = 5/6  ✓",
+    check:{ q:"2/5 + 1/10 = ?", a:"Umumiy maxraj 10: 4/10 + 1/10 = 5/10 = 1/2" } },
+  { s:"math", keys:["tenglama","x","noma'lum","ildiz","equation"], title:"Chiziqli tenglamani yechish",
+    simple:"Tenglama — bu tarozi. Ikkala tomonda bir xil amalni bajarsak, muvozanat buzilmaydi. Maqsad — x ni bir o'zi qoldirish.",
+    steps:["x qatnashgan hadlarni chap tomonga, sonlarni o'ng tomonga o'tkazing (o'tkazganda ishora o'zgaradi).","O'xshash hadlarni ixchamlang.","x oldidagi koeffitsiyentga ikkala tomonni bo'ling.","Javobni tenglamaga qo'yib tekshiring."],
+    example:"5x − 3 = 2x + 9\n5x − 2x = 9 + 3\n3x = 12\nx = 4\nTekshirish: 5·4 − 3 = 17,  2·4 + 9 = 17  ✓",
+    check:{ q:"4x + 2 = 18 bo'lsa, x = ?", a:"4x = 16, x = 4" } },
+  { s:"physics", keys:["tezlik","masofa","vaqt","harakat","tezlanish","speed"], title:"Tezlik, masofa va vaqt",
+    simple:"Tezlik — jism vaqt birligida qancha yo'l bosishini ko'rsatadi. Uchta kattalik bitta formulada bog'langan: s = v · t.",
+    steps:["Berilganlarni yozing va birliklarni bir xil tizimga keltiring (masalan, m va s).","Nima topilishi kerakligini aniqlang.","Kerakli formulani tanlang: v = s/t,  s = v·t  yoki  t = s/v.","Sonlarni qo'yib hisoblang va birlikni yozing."],
+    example:"Berilgan: s = 120 km, t = 2 soat\nv = s / t = 120 / 2 = 60 km/soat",
+    check:{ q:"Velosipedchi 15 m/s tezlik bilan 20 s yurdi. Masofa?", a:"s = 15 · 20 = 300 m" } },
+  { s:"physics", keys:["nyuton","kuch","massa","inersiya","newton"], title:"Nyutonning ikkinchi qonuni",
+    simple:"Jismga qancha katta kuch ta'sir qilsa, u shuncha tez tezlanadi. Massa qancha katta bo'lsa, tezlantirish shuncha qiyin: F = m · a.",
+    steps:["Massani kilogrammda, tezlanishni m/s² da yozing.","F = m · a formulasini qo'llang.","Natijani nyutonlarda (N) yozing.","Agar kuch berilgan bo'lsa, a = F / m yoki m = F / a ko'rinishidan foydalaning."],
+    example:"m = 2 kg, a = 3 m/s²\nF = 2 · 3 = 6 N",
+    check:{ q:"10 N kuch 5 kg jismga qanday tezlanish beradi?", a:"a = F/m = 10/5 = 2 m/s²" } },
+  { s:"english", keys:["present simple","present","does","doesn't","-s"], title:"Present Simple: qachon -s qo'shiladi?",
+    simple:"Present Simple odatiy ishlar va umumiy faktlar uchun. He, she, it bilan fe'lga -s (yoki -es) qo'shiladi.",
+    steps:["Ega kimligini aniqlang: I/you/we/they yoki he/she/it.","He/she/it bo'lsa, fe'lga -s qo'shing (go → goes, watch → watches).","Inkor va so'roqda do/does ishlating, fe'l esa 1-shaklda qoladi.","Belgi so'zlarga qarang: every day, usually, often, always."],
+    example:"I play → She plays\nThey don't like → He doesn't like\nDo you read? → Does she read?",
+    check:{ q:"My brother ___ (watch) TV every evening.", a:"watches — he/she/it bilan -es qo'shiladi" } },
+  { s:"english", keys:["past simple","past","went","did","yesterday","-ed"], title:"Past Simple: o'tgan zamon",
+    simple:"Past Simple o'tgan va tugagan voqealar uchun. To'g'ri fe'llarga -ed qo'shiladi, noto'g'ri fe'llar maxsus shaklga ega.",
+    steps:["Vaqt belgisini toping: yesterday, last week, ago, in 2020.","To'g'ri fe'l bo'lsa, -ed qo'shing (play → played).","Noto'g'ri fe'l bo'lsa, 2-shaklini ishlating (go → went, see → saw).","Inkor va so'roqda did ishlating, fe'l 1-shaklga qaytadi: Did you go?"],
+    example:"I visited my grandma yesterday.\nShe went to London last year.\nDid they watch the match? — No, they didn't.",
+    check:{ q:"We ___ (see) a great film last night.", a:"saw — see noto'g'ri fe'l: see → saw → seen" } },
+  { s:"biology", keys:["hujayra","mitoxondriya","yadro","organoid","xloroplast","cell"], title:"Hujayra va uning organoidlari",
+    simple:"Hujayra — tirik organizmning eng kichik qurilish birligi. Uning ichida har biri o'z vazifasini bajaradigan organoidlar bor — xuddi zavoddagi bo'limlar kabi.",
+    steps:["Yadro — boshqaruv markazi, DNK shu yerda saqlanadi.","Mitoxondriya — energiya stansiyasi (ATF hosil qiladi).","Ribosoma — oqsil ishlab chiqaruvchi \"sex\".","O'simliklarda qo'shimcha: xloroplast (fotosintez) va sellyulozali hujayra devori."],
+    example:"Zavod o'xshatishi:\nYadro       → direktor\nMitoxondriya → elektr stansiyasi\nRibosoma    → ishlab chiqarish sexi\nMembrana    → qo'riqchi darvoza",
+    check:{ q:"Qaysi organoid hayvon hujayrasida yo'q: mitoxondriya yoki xloroplast?", a:"Xloroplast — u faqat o'simlik hujayrasida bo'ladi" } },
+  { s:"biology", keys:["yurak","qon","o'pka","organizm","nafas","eritrotsit"], title:"Qon aylanish va nafas olish",
+    simple:"Nafas olganimizda o'pkaga kislorod kiradi. O'pkada kislorod qonga o'tadi, yurak esa shu qonni butun tanaga haydaydi.",
+    steps:["Havo burun va traxeya orqali o'pkaga kiradi.","Alveolalarda kislorod qonga, CO₂ esa qondan havoga o'tadi.","Eritrotsitlar kislorodni gemoglobin yordamida tashiydi.","Yurak qonni tomirlar orqali barcha organlarga yetkazadi."],
+    example:"Havo → o'pka (alveola) → qon (eritrotsit) → yurak → organlar\nOrganlardan CO₂ → qon → o'pka → nafas chiqarish",
+    check:{ q:"Qon ivishida qaysi qon tanachalari ishtirok etadi?", a:"Trombotsitlar" } }
+];
+
+const LEVEL_NOTE = {
+  simple:"Boshlovchilar uchun soddalashtirilgan tushuntirish.",
+  normal:"Maktab dasturi darajasidagi tushuntirish.",
+  deep:"Chuqurroq tushuntirish: har bir qadam sababi bilan."
+};
+
+/* =====================================================================
+   3. SERVICES — AIService is the seam for a real AI API
+   ===================================================================== */
+class AIError extends Error { constructor(code, message, hint) { super(message); this.code = code; this.hint = hint; } }
+
+/* Server va Gemini holatini tekshiradi (kalitning o'zi hech qachon brauzerga kelmaydi) */
+const AIStatus = {
+  state: "checking", model: "", 
+  async check() {
+    if (CONFIG.AI_MODE === "demo") return this.set("demo");
+    if (location.protocol === "file:") return this.set("offline");
+    try {
+      const r = await fetch(CONFIG.HEALTH_ENDPOINT, { cache: "no-store" });
+      const d = await r.json();
+      this.model = d.model || "";
+      this.set(d.keyConfigured ? "ready" : "nokey");
+    } catch { this.set("offline"); }
+  },
+  set(st) {
+    this.state = st;
+    const V = {
+      checking: ["wait", "Tekshirilmoqda...", "Gemini", "AI holati tekshirilmoqda..."],
+      ready: ["ok", "Gemini ulangan", "Gemini", `<b>Gemini AI ulangan.</b> Javoblarni Google Gemini (${esc(this.model)}) haqiqiy vaqtda yozadi. Javoblar xato bo'lishi mumkin — muhim faktlarni darslikdan tekshiring.`],
+      nokey: ["err", "API kaliti yo'q", "Kalit yo'q", "<b>API kaliti sozlanmagan.</b> Loyiha papkasidagi <code>.env</code> fayliga <code>GEMINI_API_KEY</code> ni yozing va serverni qayta ishga tushiring."],
+      offline: ["err", "Server ulanmagan", "Oflayn", "<b>Server ishlamayapti.</b> Terminalda <code>npm start</code> buyrug'ini bering va sahifani <code>http://localhost:3000</code> manzilidan oching."],
+      demo: ["", "Demo rejim", "Demo", "<b>Demo rejim.</b> Javoblar oldindan tayyorlangan materiallardan olinadi, haqiqiy AI ishlatilmaydi."]
+    }[st];
+    const pill = $("#statusPill"); pill.className = "demo-pill " + V[0]; pill.querySelector("span").textContent = V[1];
+    pill.title = st === "ready" ? "Model: " + this.model : V[1];
+    $("#navAiBadge").textContent = V[2];
+    const note = $("#tutorNote"); note.className = "demo-note " + V[0]; note.innerHTML = ic(st === "ready" ? "check" : st === "checking" ? "info" : "alert") + `<div>${V[3]}</div>`;
+    if (current === "dashboard") renderDashboard();
+  }
+};
+
+const AIService = {
+  /**
+   * Returns: { mode:"demo"|"api", matched:boolean, title, simple, steps[], example, check:{q,a}, related[] }
+   * To connect a real AI: set CONFIG.AI_MODE = "api" and CONFIG.API_ENDPOINT to YOUR backend.
+   * Never put a secret API key in this front-end file — call your own server, which calls the AI provider.
+   */
+  async explain({ subject, question, level, grade, previousInteractionId }) {
+    if (CONFIG.AI_MODE === "demo") return this._demoExplain({ subject, question, level });   // faqat qo'lda yoqilganda
+    if (!CONFIG.API_ENDPOINT) throw new AIError("CONFIG", "AI manzili sozlanmagan.", "CONFIG.API_ENDPOINT ni tekshiring.");
+    return this._callApi({ subject, question, level, grade, previousInteractionId });
+  },
+  async _callApi({ subject, question, level, grade, previousInteractionId }) {
+    if (location.protocol === "file:") throw new AIError("SERVER_OFFLINE", "Sahifa fayl sifatida ochilgan — server orqali emas.",
+      "Terminalda npm start buyrug'ini bering va brauzerda http://localhost:3000 manzilini oching.");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), CONFIG.API_TIMEOUT_MS);
+    let res, data;
+    try {
+      res = await fetch(CONFIG.API_ENDPOINT, {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl.signal,
+        body: JSON.stringify({ question, subject, grade, level, previousInteractionId })
+      });
+      data = await res.json().catch(() => null);
+    } catch (e) {
+      if (e.name === "AbortError") throw new AIError("TIMEOUT", "Javob juda uzoq kutildi.", "Internet aloqasini tekshirib, qayta urinib ko'ring.");
+      throw new AIError("SERVER_OFFLINE", "EDUVISION serveriga ulanib bo'lmadi.", "Server yopilgan bo'lishi mumkin. Terminalda npm start buyrug'ini qayta bering.");
+    } finally { clearTimeout(timer); }
+    if (!res.ok || !data || !data.ok) {
+      const er = (data && data.error) || {};
+      throw new AIError(er.code || "HTTP_" + res.status, er.message || `Server xatosi (${res.status}).`, er.hint || "Server terminalidagi xabarni ko'ring.");
+    }
+    return Object.assign({ mode: "api", matched: true, related: [] }, data.answer, { interactionId: data.interactionId, model: data.model });
+  },
+  async _demoExplain({ subject, question, level }) {
+    await sleep(900 + Math.random() * 500);                 // simulated thinking time (demo only)
+    const q = question.toLowerCase();
+    const pool = LESSONS.filter(l => l.s === subject);
+    let best = null, bestScore = 0;
+    for (const l of pool) { const sc = l.keys.reduce((n, k) => n + (q.includes(k) ? 1 : 0), 0); if (sc > bestScore) { best = l; bestScore = sc; } }
+    const related = pool.map(l => l.title);
+    if (!best) return { mode: "demo", matched: false, related, subject };
+    const out = JSON.parse(JSON.stringify(best));
+    if (level === "simple") out.steps = out.steps.slice(0, 3);
+    return Object.assign(out, { mode: "demo", matched: true, related, levelNote: LEVEL_NOTE[level] });
+  }
+};
+
+const QuizService = {
+  /** Gemini orqali YANGI savollar (server: /api/quiz). Savollar BANK_BY_ID ga ro'yxatdan o'tadi — tahlil va reja ular bilan ham ishlaydi. */
+  async generateAI(subject, topic, count) {
+    if (location.protocol === "file:") throw new AIError("SERVER_OFFLINE", "Sahifa fayl sifatida ochilgan — server orqali emas.", "Terminalda npm start buyrug'ini bering va http://localhost:3000 ni oching.");
+    const avoid = recentQuestionTexts(subject, 25);
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 90000);
+    let res, data;
+    try {
+      res = await fetch("/api/quiz", { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl.signal,
+        body: JSON.stringify({ subject, topic, count, grade: profileGrade(), avoid }) });
+      data = await res.json().catch(() => null);
+    } catch (e) {
+      if (e.name === "AbortError") throw new AIError("TIMEOUT", "Test tuzish juda uzoq davom etdi.", "Savollar sonini kamaytirib, qayta urinib ko'ring.");
+      throw new AIError("SERVER_OFFLINE", "EDUVISION serveriga ulanib bo'lmadi.", "Terminalda npm start buyrug'ini qayta bering.");
+    } finally { clearTimeout(timer); }
+    if (!res.ok || !data || !data.ok) { const er = (data && data.error) || {}; throw new AIError(er.code || "HTTP_" + res.status, er.message || "Server xatosi.", er.hint || ""); }
+    const stamp = Date.now().toString(36);
+    state.aiQ = state.aiQ || {};
+    return data.questions.map((q, i) => {
+      const id = `ai-${stamp}-${i}`;
+      const item = { id, s: q.s, t: q.t, q: q.q, o: q.o, a: q.a, e: q.e, w: q.w, ai: true };
+      BANK_BY_ID[id] = item; state.aiQ[id] = item;
+      const order = shuffle([0, 1, 2, 3]);
+      return { id, order, a: order.indexOf(item.a) };
+    });
+  },
+  /** Builds a quiz from the sample bank. Replace with an AI generator later (same return shape). */
+  generate(subject, topic, count) {
+    let pool = BANK.filter(q => q.s === subject && (topic === "all" || q.t === topic));
+    pool = shuffle(pool.slice());
+    const qs = pool.slice(0, Math.min(count, pool.length));
+    return qs.map(q => {                                     // shuffle options, keep track of the right one
+      const order = shuffle([0, 1, 2, 3]);
+      return { id: q.id, order, a: order.indexOf(q.a) };
+    });
+  }
+};
+
+/* =====================================================================
+   4. STORE — localStorage with a safe in-memory fallback
+   ===================================================================== */
+let memoryStore = null;
+const Store = {
+  load() {
+    try { const raw = localStorage.getItem(CONFIG.STORAGE_KEY); if (raw) return JSON.parse(raw); } catch (e) { if (memoryStore) return memoryStore; }
+    return memoryStore;
+  },
+  save(state) {
+    memoryStore = state;
+    try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state)); return true; } catch (e) { return false; }
+  }
+};
+
+function demoState() {
+  const day = 86400000, now = Date.now();
+  const mk = (daysAgo, s, t, answers) => ({
+    id: "demo-" + daysAgo + "-" + t, date: now - daysAgo * day - 3600000 * 3, subject: s, topic: t,
+    answers: answers.map(([id, chosen]) => ({ id, chosen, correct: chosen === BANK_BY_ID[id].a })),
+    get score() { return this.answers.filter(x => x.correct).length; }, demo: true
+  });
+  const raw = [
+    mk(13, "math", "fractions", [["m1", 0], ["m2", 1], ["m3", 2], ["m4", 2]]),
+    mk(11, "english", "present", [["e1", 1], ["e2", 1], ["e3", 0], ["e4", 1]]),
+    mk(9, "biology", "cell", [["b1", 0], ["b2", 0], ["b3", 0], ["b4", 0]]),
+    mk(7, "physics", "newton", [["p5", 0], ["p6", 1], ["p7", 0], ["p8", 0]]),
+    mk(5, "english", "past", [["e5", 0], ["e6", 1], ["e7", 1], ["e8", 1]]),
+    mk(3, "math", "equations", [["m5", 0], ["m6", 2], ["m7", 0], ["m8", 0]]),
+    mk(2, "physics", "motion", [["p1", 0], ["p2", 0], ["p3", 0], ["p4", 2]]),
+    mk(1, "math", "fractions", [["m1", 1], ["m2", 1], ["m3", 0], ["m4", 3]])
+  ];
+  const history = raw.map(h => ({ id: h.id, date: h.date, subject: h.subject, topic: h.topic, answers: h.answers, score: h.score, total: h.answers.length, demo: true }));
+  const s = { profile: { name: "Aziza Karimova", grade: "8-“B” sinf" }, history, plan: { tasks: [], updated: now }, asks: [], askCount: 6, isDemo: true };
+  s.plan.tasks = buildPlan(s, []);
+  s.plan.tasks.slice(0, 2).forEach(t => t.done = true);
+  return s;
+}
+
+/* =====================================================================
+   5. ANALYTICS — derived from quiz history
+   ===================================================================== */
+function topicStats(state) {
+  const m = {};
+  for (const h of state.history) for (const a of h.answers) {
+    const q = BANK_BY_ID[a.id]; if (!q) continue;
+    const k = q.s + ":" + q.t; m[k] = m[k] || { subject: q.s, topic: q.t, right: 0, total: 0, last: 0 };
+    m[k].total++; if (a.correct) m[k].right++; m[k].last = Math.max(m[k].last, h.date);
+  }
+  return Object.values(m).map(x => Object.assign(x, { pct: Math.round(100 * x.right / x.total) })).sort((a, b) => a.pct - b.pct);
+}
+function subjectStats(state) {
+  const r = {};
+  for (const k of Object.keys(SUBJECTS)) r[k] = { right: 0, total: 0 };
+  for (const h of state.history) { r[h.subject].right += h.score; r[h.subject].total += h.total; }
+  return Object.entries(r).map(([k, v]) => ({ subject: k, pct: v.total ? Math.round(100 * v.right / v.total) : null, total: v.total }));
+}
+function overall(state) {
+  const right = state.history.reduce((n, h) => n + h.score, 0), total = state.history.reduce((n, h) => n + h.total, 0);
+  return { quizzes: state.history.length, right, total, avg: total ? Math.round(100 * right / total) : 0 };
+}
+function streakDays(state) {
+  const days = new Set(state.history.map(h => new Date(h.date).toDateString()));
+  let n = 0; const d = new Date();
+  if (!days.has(d.toDateString())) d.setDate(d.getDate() - 1);      // streak may end yesterday
+  while (days.has(d.toDateString())) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function weakTopics(state) { return topicStats(state).filter(t => t.pct < CONFIG.WEAK_THRESHOLD); }
+function allMistakes(state) {
+  const out = [];
+  for (const h of state.history.slice().sort((a, b) => b.date - a.date)) for (const a of h.answers) if (!a.correct && BANK_BY_ID[a.id]) out.push({ h, a, q: BANK_BY_ID[a.id] });
+  return out;
+}
+
+/* plan: 4 tasks per weak topic, weakest first; keeps "done" for tasks that still exist */
+function buildPlan(state, oldTasks) {
+  const done = new Set((oldTasks || []).filter(t => t.done).map(t => t.id));
+  const tasks = [];
+  weakTopics(state).slice(0, 4).forEach((w, i) => {
+    const tn = topicName(w.subject, w.topic), sn = SUBJECTS[w.subject].name, key = w.subject + "-" + w.topic;
+    const day = i + 1;
+    [
+      { kind: "theory", title: `"${tn}" nazariyasini takrorlash`, sub: `${sn} · 15 daqiqa · darslik va konspekt` },
+      { kind: "ask", title: `AI O'qituvchidan "${tn}" bo'yicha tushuntirish olish`, sub: `${sn} · 10 daqiqa · bosqichma-bosqich misol bilan` },
+      { kind: "practice", title: `"${tn}" bo'yicha 5 ta mashq yechish`, sub: `${sn} · 20 daqiqa · xatolaringizga o'xshash misollar` },
+      { kind: "quiz", title: `"${tn}" bo'yicha qayta test topshirish`, sub: `${sn} · 5 daqiqa · maqsad: ${CONFIG.WEAK_THRESHOLD}% dan yuqori` }
+    ].forEach(t => tasks.push(Object.assign(t, { id: key + "-" + t.kind, subject: w.subject, topic: w.topic, day, pct: w.pct, done: done.has(key + "-" + t.kind) })));
+  });
+  return tasks;
+}
+
+/* =====================================================================
+   6. HELPERS
+   ===================================================================== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function ic(name, extra = "") { return `<svg class="icon" ${extra}><use href="#i-${name}"/></svg>`; }
+function topicName(s, t) { return t === "all" ? "Aralash mavzular" : SUBJECTS[s].topics[t]; }
+const MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+function fmtDate(ts) { const d = new Date(ts); return `${d.getDate()}-${MONTHS[d.getMonth()]}, ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; }
+function pctColor(p) { return p >= 85 ? "var(--green)" : p >= CONFIG.WEAK_THRESHOLD ? "var(--blue)" : p >= 50 ? "#c9821a" : "var(--red)"; }
+function grade(p) { return p >= 90 ? "A'lo!" : p >= 75 ? "Yaxshi natija" : p >= 50 ? "Qoniqarli" : "Takrorlash kerak"; }
+function toast(msg, icon = "check") { const t = document.createElement("div"); t.className = "toast"; t.innerHTML = ic(icon) + `<span>${esc(msg)}</span>`; $("#toasts").appendChild(t); setTimeout(() => t.remove(), 3200); }
+function ring(el, pct, label, color = "url(#rg)") {
+  const r = 62, c = 2 * Math.PI * r, size = 150;
+  el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 150 150"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3aa8"/><stop offset="1" stop-color="#1f3aa8"/></linearGradient></defs>
+    <circle cx="75" cy="75" r="${r}" fill="none" stroke="#e8edf5" stroke-width="10"/>
+    <circle class="arc" cx="75" cy="75" r="${r}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}"/></svg>
+    <div class="ring-txt"><div><b>${pct}%</b><span>${label}</span></div></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const a = $(".arc", el); if (a) a.style.strokeDashoffset = c * (1 - pct / 100); }));
+}
+function countUp(el, to, suffix = "") { const t0 = performance.now(), d = 700; const step = now => { const k = Math.min(1, (now - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + suffix; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+function statCard(iconName, cls, value, suffix, label, delta) {
+  return `<div class="card hover stat"><div class="stat-ic ${cls}">${ic(iconName)}</div><div><div class="v" data-count="${value}" data-suffix="${suffix}">0${suffix}</div><div class="l">${label}</div>${delta ? `<div class="d" style="color:${delta.c}">${delta.t}</div>` : ""}</div></div>`;
+}
+function animateCounts(root) { $$("[data-count]", root).forEach(el => countUp(el, +el.dataset.count, el.dataset.suffix)); }
+
+/* =====================================================================
+   7. STATE + ROUTER
+   ===================================================================== */
+let state = Store.load() || demoState();
+Store.save(state);
+function registerAiQuestions() { for (const [id, q] of Object.entries(state.aiQ || {})) BANK_BY_ID[id] = q; }
+function pruneAiQuestions() {      // faqat tarixda ishlatilgan AI savollarini saqlaymiz
+  if (!state.aiQ) return;
+  const used = new Set(); for (const h of state.history) for (const a of h.answers) used.add(a.id);
+  for (const id of Object.keys(state.aiQ)) if (!used.has(id)) delete state.aiQ[id];
+}
+function recentQuestionTexts(subject, n) {
+  const out = [];
+  for (const h of state.history.slice().sort((a, b) => b.date - a.date)) {
+    if (h.subject !== subject) continue;
+    for (const a of h.answers) { const q = BANK_BY_ID[a.id]; if (q && !out.includes(q.q)) out.push(q.q); }
+    if (out.length >= n) break;
+  }
+  return out.slice(0, n);
+}
+registerAiQuestions();
+function persist() { pruneAiQuestions(); if (!Store.save(state)) toast("Diqqat: brauzer xotirasiga saqlab bo'lmadi, ma'lumot faqat shu sessiyada qoladi", "alert"); }
+
+const VIEWS = {
+  dashboard: { title: "Bosh sahifa", render: renderDashboard },
+  teacher: { title: "AI O'qituvchi", render: renderTeacher },
+  quiz: { title: "Aqlli test", render: renderQuiz },
+  mistakes: { title: "Xatolar tahlili", render: renderMistakes },
+  plan: { title: "Shaxsiy o'quv reja", render: renderPlan },
+  progress: { title: "Rivojlanish kuzatuvi", render: renderProgress }
+};
+let current = null;
+function go(view, opts = {}) {
+  if (!VIEWS[view]) view = "dashboard";
+  current = view;
+  $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + view));
+  $$(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.view === view));
+  $("#pageTitle").textContent = VIEWS[view].title;
+  $("#crumb").textContent = "EDUVISION AI / " + VIEWS[view].title;
+  VIEWS[view].render(opts);
+  closeSidebar();
+  if (location.hash !== "#" + view) history.replaceState(null, "", "#" + view);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =====================================================================
+   8. VIEWS
+   ===================================================================== */
+function renderProfile() {
+  $("#userName").textContent = state.profile.name;
+  $("#userClass").textContent = state.profile.grade + " o'quvchisi";
+  $("#avatar").textContent = (state.profile.name.trim()[0] || "?").toUpperCase();
+}
+
+function renderDashboard() {
+  const o = overall(state), first = state.profile.name.split(" ")[0], st = streakDays(state);
+  const tasks = state.plan.tasks, done = tasks.filter(t => t.done).length, planPct = tasks.length ? Math.round(100 * done / tasks.length) : 0;
+  const h = new Date().getHours(), hello = h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
+  $("#welcome").textContent = `${hello}, ${first}!`;
+  $("#welcomeSub").textContent = o.quizzes ? `Siz ${o.quizzes} ta test topshirdingiz, o'rtacha natijangiz ${o.avg}%. Bugun zaif mavzularni mustahkamlaymiz.` : "Birinchi testni topshiring — platforma sizga shaxsiy reja tuzib beradi.";
+  $("#heroStreak").textContent = st + " kun";
+  const last = state.history.slice().sort((a, b) => b.date - a.date), lastPct = last[0] ? Math.round(100 * last[0].score / last[0].total) : null;
+  $("#statCards").innerHTML =
+    statCard("quiz", "ic-blue", o.quizzes, "", "Yakunlangan testlar", o.quizzes ? { t: `${o.total} ta savolga javob`, c: "var(--ink-3)" } : null) +
+    statCard("target", "ic-violet", o.avg, "%", "O'rtacha ball", lastPct !== null ? { t: `So'nggi test: ${lastPct}%`, c: pctColor(lastPct) } : null) +
+    statCard("plan", "ic-green", planPct, "%", "Reja bajarilishi", { t: `${done} / ${tasks.length} vazifa`, c: "var(--ink-3)" }) +
+    statCard("bot", "ic-amber", state.askCount || 0, "", "AI O'qituvchiga savollar", AIStatus.state === "ready" ? { t: "Gemini ulangan", c: "#0b6b47" } : AIStatus.state === "checking" ? { t: "Tekshirilmoqda", c: "#6b7591" } : AIStatus.state === "demo" ? { t: "Demo rejimda", c: "#b86f00" } : { t: "AI ulanmagan", c: "#c2283c" });
+  animateCounts($("#statCards"));
+  ring($("#mainRing"), o.avg, "o'zlashtirish");
+  $("#subjectBars").innerHTML = subjectStats(state).map(s => `<div class="subj-row"><span>${SUBJECTS[s.subject].name}</span><div class="progress"><i style="width:0;background:${SUBJECTS[s.subject].color}" data-w="${s.pct || 0}"></i></div><span class="pct">${s.pct === null ? "—" : s.pct + "%"}</span></div>`).join("");
+  requestAnimationFrame(() => $$("#subjectBars i").forEach(i => i.style.width = i.dataset.w + "%"));
+  $("#recent").innerHTML = last.length ? last.slice(0, 4).map(hh => { const p = Math.round(100 * hh.score / hh.total); return `<div class="act"><div class="dot" style="background:${SUBJECTS[hh.subject].color}1a;color:${SUBJECTS[hh.subject].color}">${ic("quiz")}</div><div><div class="t">${esc(topicName(hh.subject, hh.topic))}</div><div class="s">${SUBJECTS[hh.subject].name} · ${fmtDate(hh.date)}</div></div><div class="sc" style="color:${pctColor(p)}">${p}%</div></div>`; }).join("") : `<div class="empty">${ic("clock")}<div>Hali test topshirilmagan</div></div>`;
+  const w = weakTopics(state)[0];
+  $("#dashReco").innerHTML = w ? `<div class="stat-ic ic-violet">${ic("bulb")}</div><div style="flex:1"><b>Tavsiya: "${esc(topicName(w.subject, w.topic))}" mavzusini mustahkamlang</b><div class="small" style="color:var(--ink-2)">Bu mavzuda natijangiz ${w.pct}% — ${SUBJECTS[w.subject].name} bo'yicha eng zaif nuqtangiz. Shaxsiy rejangizda 4 ta vazifa tayyor.</div></div><button class="btn btn-primary btn-sm" type="button" data-go="plan">Rejani ochish</button>`
+    : `<div class="stat-ic ic-green">${ic("trophy")}</div><div style="flex:1"><b>Zo'r! Zaif mavzular topilmadi</b><div class="small" style="color:var(--ink-2)">Yangi mavzu bo'yicha test topshirib, bilimingizni sinab ko'ring.</div></div><button class="btn btn-primary btn-sm" type="button" data-go="quiz">Test topshirish</button>`;
+  const mods = [
+    ["teacher", "bot", "ic-blue", "AI O'qituvchi", "Tushunmagan mavzuingizni so'rang — oddiy tushuntirish, bosqichlar va misol."],
+    ["quiz", "quiz", "ic-violet", "Aqlli test", "Fan va mavzu bo'yicha test yarating, darhol natija va izoh oling."],
+    ["mistakes", "search", "ic-amber", "Xatolar tahlili", `${allMistakes(state).length} ta xato tahlil qilingan, zaif mavzular aniqlangan.`],
+    ["plan", "plan", "ic-green", "Shaxsiy reja", `${tasks.length - done} ta vazifa qoldi. Natijalaringiz asosida tuzilgan reja.`],
+    ["progress", "chart", "ic-blue", "Rivojlanish", "Natijalar dinamikasi, fanlar kesimi va testlar tarixi."]
+  ];
+  $("#modules").innerHTML = mods.map(([v, i, c, t, p]) => `<button class="card hover module" type="button" data-go="${v}"><div class="stat-ic ${c}">${ic(i)}</div><h4>${t}</h4><p>${p}</p><span class="go">Ochish ${ic("arrow", 'style="width:16px;height:16px"')}</span></button>`).join("");
+}
+
+/* ---------------- AI teacher ---------------- */
+let asking = false;
+function fillSubjectSelect(sel, withAll = false) { sel.innerHTML = Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join(""); }
+/* AI O'qituvchi uchun kengroq fanlar ro'yxati (test bo'limidagi fanlar o'zgarmaydi) */
+const TUTOR_SUBJECTS = {
+  math: "Matematika", uzbek: "Ona tili va adabiyot", english: "Ingliz tili", russian: "Rus tili", history: "Tarix",
+  biology: "Biologiya", physics: "Fizika", chemistry: "Kimyo", geography: "Geografiya", informatics: "Informatika", other: "Boshqa fan"
+};
+const subjName = k => TUTOR_SUBJECTS[k] || (SUBJECTS[k] && SUBJECTS[k].name) || "Boshqa fan";
+const ASK_EXAMPLES = {
+  math: ["Kasrlarni qanday qo'shaman?", "Tenglamada x ni qanday topaman?"],
+  uzbek: ["Ot va sifatning farqi nima?", "Qo'shma gap qanday tuziladi?"],
+  english: ["Present Simple'da qachon -s qo'shiladi?", "Past Simple qanday yasaladi?"],
+  russian: ["Rus tilida rod (род) nima?", "Падежи qanday aniqlanadi?"],
+  history: ["Amir Temur davlati qanday tuzilgan?", "Buyuk Ipak yo'li nima uchun muhim bo'lgan?"],
+  biology: ["Hujayrada mitoxondriya nima qiladi?", "Qon tanada qanday aylanadi?"],
+  physics: ["Tezlik va masofa qanday bog'langan?", "Nyutonning ikkinchi qonuni nima?"],
+  chemistry: ["Atom va molekulaning farqi nima?", "Kimyoviy reaksiya tenglamasi qanday tenglashtiriladi?"],
+  geography: ["Fasllar nima uchun almashadi?", "Iqlim va ob-havoning farqi nima?"],
+  informatics: ["Algoritm nima?", "Ikkilik sanoq sistemasi qanday ishlaydi?"],
+  other: ["Qanday qilib samarali o'qish mumkin?", "Insho rejasini qanday tuzaman?"]
+};
+/* Joriy suhbat: Gemini serverida saqlanadigan zanjir (previous_interaction_id) */
+let convo = { id: null, turns: [] };
+function profileGrade() { const m = String(state.profile && state.profile.grade || "").match(/\d+/); const g = m ? +m[0] : 8; return g >= 1 && g <= 11 ? g : 8; }
+function renderTeacher(opts = {}) {
+  if (!$("#askSubject").options.length) $("#askSubject").innerHTML = Object.entries(TUTOR_SUBJECTS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  if (!$("#askGrade").options.length) { $("#askGrade").innerHTML = Array.from({ length: 11 }, (_, i) => `<option value="${i + 1}">${i + 1}-sinf</option>`).join(""); $("#askGrade").value = profileGrade(); }
+  if (opts.subject) $("#askSubject").value = TUTOR_SUBJECTS[opts.subject] ? opts.subject : "other";
+  if (opts.question) $("#askInput").value = opts.question;
+  renderAskChips();
+  $("#askCount").textContent = `Jami savollar: ${state.askCount || 0}`;
+  const hist = state.asks || [];
+  $("#askHistory").innerHTML = hist.length ? hist.slice(0, 6).map((a, i) => `<button class="hq" type="button" data-hist="${i}"><span class="tag" style="flex:none">${esc(subjName(a.subject))}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.question)}</span></button>`).join("") : `<div class="empty small" style="padding:16px">Hali savol berilmagan</div>`;
+  if (opts.autoAsk) askAI();
+}
+function renderAskChips() { const s = $("#askSubject").value; $("#askChips").innerHTML = (ASK_EXAMPLES[s] || ASK_EXAMPLES.other).map(q => `<button class="chip" type="button" data-chip="${esc(q)}">${esc(q)}</button>`).join(""); }
+async function askAI(retryQuestion) {
+  if (asking) return;
+  const question = (typeof retryQuestion === "string" ? retryQuestion : $("#askInput").value).trim();
+  const subject = $("#askSubject").value, level = $("#askLevel").value, grade = +$("#askGrade").value || profileGrade();
+  if (question.length < 2) { toast("Iltimos, savolingizni yozing", "info"); $("#askInput").focus(); return; }
+  if (typeof retryQuestion === "string") convo.turns = convo.turns.filter(t => !(t.error && t.question === question));
+  const turn = { question, subject, grade, level, date: Date.now(), pending: true };
+  convo.turns.push(turn);
+  asking = true; $("#askBtn").disabled = true; $("#askInput").value = "";
+  renderThread(true);
+  try {
+    const r = await AIService.explain({ subject, question, level, grade, previousInteractionId: convo.id || undefined });
+    turn.answer = r;
+    if (r.interactionId) convo.id = r.interactionId;
+    state.askCount = (state.askCount || 0) + 1;
+    state.asks = [{ subject, question, date: Date.now() }].concat((state.asks || []).filter(a => a.question !== question)).slice(0, 12);
+    persist();
+    if (AIStatus.state !== "ready" && r.mode === "api") AIStatus.check();
+  } catch (e) {
+    turn.error = { code: e.code || "UNKNOWN", message: e.message || "Noma'lum xato", hint: e.hint || "" };
+    if (e.code === "CONVERSATION_EXPIRED") convo.id = null;
+    if (["SERVER_OFFLINE", "NO_KEY", "INVALID_KEY"].includes(e.code)) AIStatus.check();
+    $("#askInput").value = question;
+  } finally {
+    turn.pending = false; asking = false; $("#askBtn").disabled = false;
+    renderThread(); renderTeacher();
+  }
+}
+function newConversation() { convo = { id: null, turns: [] }; renderThread(); toast("Yangi suhbat boshlandi", "refresh"); $("#askInput").focus(); }
+function renderThread(scrollToLast) {
+  const card = $("#answerCard");
+  if (!convo.turns.length) { card.innerHTML = `<div class="empty">${ic("bot")}<div>Savol bering — tushuntirish shu yerda paydo bo'ladi.<br><span class="small">Keyingi savollaringizda AI oldingi gaplaringizni eslab qoladi.</span></div></div>`; return; }
+  const n = convo.turns.filter(t => t.answer).length;
+  card.innerHTML = `<div class="conv-bar"><span class="small muted">${ic("bot", 'style="width:15px;height:15px;vertical-align:-3px"')} Suhbat: ${n} ta javob${convo.id ? " · AI oldingi savollarni eslab turibdi" : ""}</span>
+    <button class="btn btn-ghost btn-sm" type="button" data-action="new-chat">${ic("refresh")}Yangi suhbat</button></div>
+    <div class="thread">${convo.turns.map((t, i) => turnHTML(t, i)).join("")}</div>`;
+  const last = card.querySelector(".turn:last-child");
+  if (last && scrollToLast !== false) last.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function turnHTML(t, i) {
+  const q = `<div class="q-row"><div class="q-bubble">${esc(t.question)}</div><div class="q-meta">${esc(subjName(t.subject))} · ${t.grade}-sinf · ${fmtTime(t.date)}</div></div>`;
+  if (t.pending) return `<div class="turn">${q}<div class="answer-head"><div class="bot">${ic("bot")}</div><div><b>Gemini javob yozmoqda...</b><div class="small muted">Odatda 3–15 soniya vaqt oladi</div></div></div><div class="typing"><i></i><i></i><i></i></div></div>`;
+  if (t.error) return `<div class="turn">${q}<div class="err-card">${ic("alert")}<div style="flex:1"><b>${esc(t.error.message)}</b><div class="hint">${esc(t.error.hint)}</div><div class="code">Xato kodi: ${esc(t.error.code)}</div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-soft btn-sm" type="button" data-retry="${i}">${ic("refresh")}Qayta urinish</button>${t.error.code === "CONVERSATION_EXPIRED" ? `<button class="btn btn-ghost btn-sm" type="button" data-action="new-chat">Yangi suhbat</button>` : ""}</div></div></div></div>`;
+  return `<div class="turn">${q}${answerHTML(t.answer, t.subject)}</div>`;
+}
+function answerHTML(r, subject) {
+  const badge = r.mode === "demo" ? `<span class="tag amber">${ic("info", 'style="width:14px;height:14px"')}Demo javob — oldindan tayyorlangan material</span>` : `<span class="tag green">${ic("check", 'style="width:14px;height:14px"')}Gemini javobi${r.model ? " · " + esc(r.model) : ""}</span>`;
+  if (!r.matched) {
+    return `<div class="answer"><div class="answer-head"><div class="bot">${ic("bot")}</div><div><div style="margin-top:6px">${badge}</div></div></div>
+      <div class="demo-note">${ic("info")}<div>Demo rejimda bu savol uchun tayyor tushuntirish topilmadi.</div></div>
+      <div class="chips" style="margin-top:14px">${(r.related || []).map(t => `<button class="chip" type="button" data-lesson="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`;
+  }
+  const follow = (r.followUps || []).length ? `<div class="a-sec"><h5>${ic("arrow", 'style="width:16px;height:16px"')}Keyingi savol</h5><div class="chips">${r.followUps.map(f => `<button class="chip" type="button" data-chip="${esc(f)}">${esc(f)}</button>`).join("")}</div></div>` : "";
+  return `<div class="answer">
+    <div class="answer-head"><div class="bot">${ic("bot")}</div><div><b style="font-size:17px">${esc(r.title)}</b><div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap">${badge}${r.levelNote ? `<span class="tag">${esc(r.levelNote)}</span>` : ""}</div></div></div>
+    <div class="a-sec"><h5>${ic("bulb", 'style="width:16px;height:16px"')}Oddiy tushuntirish</h5><p style="white-space:pre-wrap">${esc(r.simple)}</p></div>
+    ${r.steps && r.steps.length ? `<div class="a-sec"><h5>${ic("check", 'style="width:16px;height:16px"')}Bosqichma-bosqich</h5><ol class="steps">${r.steps.map(s => `<li><span>${esc(s)}</span></li>`).join("")}</ol></div>` : ""}
+    ${r.example ? `<div class="a-sec"><h5>${ic("book", 'style="width:16px;height:16px"')}Misol</h5><div class="example">${esc(r.example)}</div></div>` : ""}
+    ${r.check && r.check.q ? `<div class="a-sec"><h5>${ic("target", 'style="width:16px;height:16px"')}O'zingizni tekshiring</h5><div class="check"><b>${esc(r.check.q)}</b><details><summary>Javobni ko'rish</summary><div style="margin-top:8px;white-space:pre-wrap">${esc(r.check.a)}</div></details></div></div>` : ""}
+    ${follow}
+    ${SUBJECTS[subject] ? `<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn btn-soft" type="button" data-action="quiz-from-answer" data-s="${subject}">${ic("play")}Shu fan bo'yicha test</button></div>` : ""}
+  </div>`;
+}
+function fmtTime(ts) { const d = new Date(ts); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+
+/* ---------------- Quiz ---------------- */
+let quiz = null;
+function renderQuiz(opts = {}) {
+  $("#bankCount").textContent = BANK.length;
+  if (!$("#qSubject").options.length) fillSubjectSelect($("#qSubject"));
+  if (opts.subject) $("#qSubject").value = opts.subject;
+  fillTopics();
+  if (opts.topic) $("#qTopic").value = opts.topic;
+  if (opts.start) startQuiz();
+  else if (!quiz) $("#quizArea").innerHTML = `<div class="card"><div class="empty">${ic("quiz")}<div><b style="color:var(--ink)">Test hali boshlanmagan</b><br>Yuqorida fan va mavzuni tanlab, "Test yaratish" tugmasini bosing.</div></div></div>`;
+}
+function fillTopics() {
+  const s = $("#qSubject").value;
+  $("#qTopic").innerHTML = `<option value="all">Aralash (barcha mavzular)</option>` + Object.entries(SUBJECTS[s].topics).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  syncCount();
+}
+function useAiQuiz() { return CONFIG.AI_MODE !== "demo"; }
+function syncCount() {
+  if (useAiQuiz()) { $$("#qCount option").forEach(o => { o.disabled = false; }); return; }
+  const s = $("#qSubject").value, t = $("#qTopic").value, avail = BANK.filter(q => q.s === s && (t === "all" || q.t === t)).length;
+  $$("#qCount option").forEach(o => { o.disabled = +o.value > avail; });
+  if (+$("#qCount").value > avail) $("#qCount").value = "4";
+}
+let quizLoading = false;
+async function startQuiz(forceBank) {
+  if (quizLoading) return;
+  const s = $("#qSubject").value, t = $("#qTopic").value, n = +$("#qCount").value;
+  let qs, source = "bank";
+  if (useAiQuiz() && forceBank !== true) {
+    quizLoading = true; $("#qStart").disabled = true; quiz = null;
+    $("#quizArea").innerHTML = `<div class="card"><div class="answer-head"><div class="bot">${ic("spark")}</div><div><b>Gemini yangi savollar tuzmoqda...</b><div class="small muted">${esc(SUBJECTS[s].name)} · ${esc(topicName(s, t))} · ${n} ta savol — odatda 5–20 soniya</div></div></div><div class="typing"><i></i><i></i><i></i></div></div>`;
+    $("#quizArea").scrollIntoView({ behavior: "smooth", block: "start" });
+    try { qs = await QuizService.generateAI(s, t, n); source = "ai"; }
+    catch (e) {
+      $("#quizArea").innerHTML = `<div class="card"><div class="err-card">${ic("alert")}<div style="flex:1"><b>${esc(e.message || "Test tuzib bo'lmadi")}</b><div class="hint">${esc(e.hint || "")}</div><div class="code">Xato kodi: ${esc(e.code || "UNKNOWN")}</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-action="quiz-ai-retry">${ic("refresh")}Qayta urinish</button><button class="btn btn-ghost btn-sm" type="button" data-action="quiz-bank">${ic("book")}Tayyor savollardan test</button></div></div></div></div>`;
+      if (["SERVER_OFFLINE", "NO_KEY", "INVALID_KEY"].includes(e.code)) AIStatus.check();
+      return;
+    } finally { quizLoading = false; $("#qStart").disabled = false; }
+  } else {
+    qs = QuizService.generate(s, t, n);
+  }
+  quiz = { subject: s, topic: t, qs, i: 0, answers: [], answered: false, started: Date.now(), source };
+  renderQuestion();
+  $("#quizArea").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function renderQuestion() {
+  const item = quiz.qs[quiz.i], q = BANK_BY_ID[item.id], n = quiz.qs.length;
+  $("#quizArea").innerHTML = `<div class="card">
+    <div class="q-top"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag">${SUBJECTS[quiz.subject].name}</span><span class="tag violet">${esc(topicName(q.s, q.t))}</span>${quiz.source === "ai" ? `<span class="tag green">${ic("spark", 'style="width:13px;height:13px"')}Gemini savoli</span>` : `<span class="tag amber">Tayyor savollar bazasi</span>`}</div>
+      <span class="small muted"><b style="color:var(--ink)">${quiz.i + 1}</b> / ${n} savol</span></div>
+    <div class="progress"><i style="width:${100 * quiz.i / n}%"></i></div>
+    <div class="q-text">${esc(q.q)}</div>
+    <div class="opts">${item.order.map((oi, k) => `<button class="opt" type="button" data-opt="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.o[oi])}</span></button>`).join("")}</div>
+    <div id="fb"></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap">
+      <button class="btn btn-ghost" type="button" data-action="quit-quiz">Testni to'xtatish</button>
+      <button class="btn btn-primary" type="button" id="nextBtn" disabled>${quiz.i + 1 < n ? "Keyingi savol" : "Natijani ko'rish"}${ic("arrow")}</button>
+    </div></div>`;
+  quiz.answered = false;
+}
+function answer(k) {
+  if (!quiz || quiz.answered) return;
+  quiz.answered = true;
+  const item = quiz.qs[quiz.i], q = BANK_BY_ID[item.id], chosenOrig = item.order[k], ok = k === item.a;
+  quiz.answers.push({ id: item.id, chosen: chosenOrig, correct: ok });
+  $$(".opt").forEach((b, j) => { b.disabled = true; if (j === item.a) b.classList.add("correct"); else if (j === k) b.classList.add("wrong"); });
+  $("#fb").innerHTML = ok
+    ? `<div class="feedback ok">${ic("check")}<div><b>To'g'ri javob!</b>${esc(q.e)}</div></div>`
+    : `<div class="feedback no">${ic("x")}<div><b>Noto'g'ri. To'g'ri javob: ${esc(q.o[q.a])}</b>${esc(q.w[chosenOrig] || "")} ${esc(q.e)}</div></div>`;
+  $("#nextBtn").disabled = false;
+  $("#nextBtn").focus();
+}
+function nextQuestion() {
+  if (!quiz || !quiz.answered) return;
+  if (quiz.i + 1 < quiz.qs.length) { quiz.i++; renderQuestion(); return; }
+  const score = quiz.answers.filter(a => a.correct).length;
+  const rec = { id: "q" + Date.now(), date: Date.now(), subject: quiz.subject, topic: quiz.topic, answers: quiz.answers, score, total: quiz.answers.length };
+  state.history.push(rec);
+  state.plan.tasks = buildPlan(state, state.plan.tasks); state.plan.updated = Date.now();
+  markQuizTaskDone(rec);
+  persist();
+  quiz = null;
+  $("#quizArea").innerHTML = resultHTML(rec, true);
+  requestAnimationFrame(() => { const r = $("#resRing"); if (r) ring(r, Math.round(100 * rec.score / rec.total), "natija", pctColor(Math.round(100 * rec.score / rec.total))); });
+  toast("Natija saqlandi va shaxsiy reja yangilandi");
+}
+function markQuizTaskDone(rec) {
+  // completing a quiz on a topic ticks off that topic's "re-test" task
+  const topics = new Set(rec.answers.map(a => BANK_BY_ID[a.id].s + "-" + BANK_BY_ID[a.id].t));
+  state.plan.tasks.forEach(t => { if (t.kind === "quiz" && topics.has(t.subject + "-" + t.topic)) t.done = true; });
+}
+function resultHTML(rec, actions) {
+  const p = Math.round(100 * rec.score / rec.total), wrong = rec.answers.filter(a => !a.correct).length;
+  const mk = p >= 86 ? 5 : p >= 71 ? 4 : p >= 56 ? 3 : 2;
+  return `<div class="card"><div class="result-hero"><div class="ring" id="resRing"></div><div class="mark" role="img" aria-label="Baho: ${mk}">${mk}</div><div style="flex:1;min-width:220px">
+      <span class="tag ${p >= CONFIG.WEAK_THRESHOLD ? "green" : "red"}">${grade(p)}</span>
+      <h2 style="font-size:24px;margin:10px 0 4px">${rec.score} / ${rec.total} to'g'ri javob</h2>
+      <div class="muted">${SUBJECTS[rec.subject].name} · ${esc(topicName(rec.subject, rec.topic))} · ${fmtDate(rec.date)}</div>
+      ${actions ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        ${wrong ? `<button class="btn btn-primary" type="button" data-go="mistakes">${ic("search")}Xatolarni tahlil qilish</button>` : ""}
+        <button class="btn btn-soft" type="button" data-go="plan">${ic("plan")}Shaxsiy reja</button>
+        <button class="btn btn-ghost" type="button" data-action="retry" data-s="${rec.subject}" data-t="${rec.topic}">${ic("refresh")}Qayta topshirish</button></div>` : ""}
+    </div></div>
+    <h4 style="margin:24px 0 10px;font-size:15px">Javoblar tahlili</h4>
+    <div class="review">${rec.answers.map((a, i) => { const q = BANK_BY_ID[a.id]; return `<div class="rv"><div class="rq"><span class="tag ${a.correct ? "green" : "red"}" style="flex:none">${a.correct ? "✓" : "✗"} ${i + 1}</span><span>${esc(q.q)}</span></div>
+      <div class="ra">${a.correct ? `Sizning javobingiz: <b>${esc(q.o[a.chosen])}</b>` : `Sizning javobingiz: <b style="color:var(--red)">${esc(q.o[a.chosen])}</b> · To'g'ri: <b style="color:var(--green)">${esc(q.o[q.a])}</b>`}<div style="margin-top:4px">${esc(a.correct ? q.e : (q.w[a.chosen] || "") + " " + q.e)}</div></div></div>`; }).join("")}</div></div>`;
+}
+
+/* ---------------- Mistakes ---------------- */
+function renderMistakes() {
+  const ms = allMistakes(state), weak = weakTopics(state), ts = topicStats(state), o = overall(state);
+  $("#mStats").innerHTML =
+    statCard("x", "ic-amber", ms.length, "", "Jami xatolar") +
+    statCard("alert", "ic-violet", weak.length, "", "Zaif mavzular") +
+    statCard("check", "ic-green", o.right, "", "To'g'ri javoblar") +
+    statCard("target", "ic-blue", o.total ? Math.round(100 * ms.length / o.total) : 0, "%", "Xatolar ulushi");
+  animateCounts($("#mStats"));
+  const f = $("#mFilter"), keep = f.value || "all";
+  f.innerHTML = `<option value="all">Barcha fanlar</option>` + Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join("");
+  f.value = keep;
+  const list = ms.filter(m => f.value === "all" || m.q.s === f.value);
+  $("#mList").innerHTML = list.length ? list.map(({ h, a, q }) => `<div class="mistake">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="tag">${SUBJECTS[q.s].name}</span><span class="tag violet">${esc(topicName(q.s, q.t))}</span><span class="small muted" style="margin-left:auto">${fmtDate(h.date)}</span></div>
+      <div class="mq">${esc(q.q)}</div>
+      <div class="row"><span class="muted">Sizning javobingiz:</span><b style="color:var(--red)">${esc(q.o[a.chosen])}</b><span class="muted">To'g'ri javob:</span><b style="color:var(--green)">${esc(q.o[q.a])}</b></div>
+      <div class="why"><b style="color:var(--ink)">Nima uchun xato?</b> ${esc(q.w[a.chosen] || "")}<br><b style="color:var(--ink)">To'g'ri yo'l:</b> ${esc(q.e)}</div>
+    </div>`).join("") : `<div class="empty">${ic("trophy")}<div>Bu tanlov bo'yicha xatolar yo'q</div></div>`;
+  $("#weakList").innerHTML = ts.length ? ts.map(t => `<div class="weak-item"><div><b>${esc(topicName(t.subject, t.topic))}</b><div class="small muted">${SUBJECTS[t.subject].name} · ${t.right}/${t.total} to'g'ri</div></div>
+      <span class="tag ${t.pct < CONFIG.WEAK_THRESHOLD ? "red" : "green"}">${t.pct}%</span><div class="progress"><i style="width:${t.pct}%;background:${pctColor(t.pct)}"></i></div></div>`).join("") : `<div class="empty">${ic("chart")}<div>Tahlil uchun avval test topshiring</div></div>`;
+  const w = weak[0];
+  $("#nextSteps").innerHTML = w ? `<p class="small" style="color:var(--ink-2);margin-bottom:12px">Eng zaif mavzu: <b style="color:var(--ink)">${esc(topicName(w.subject, w.topic))}</b> (${w.pct}%). Avval tushuntirishni o'qing, so'ng qayta test topshiring.</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn btn-primary" type="button" data-action="explain-topic" data-s="${w.subject}" data-t="${w.topic}">${ic("bot")}Tushuntirish olish</button>
+        <button class="btn btn-soft" type="button" data-action="retry" data-s="${w.subject}" data-t="${w.topic}">${ic("play")}Shu mavzuda test</button>
+        <button class="btn btn-ghost" type="button" data-go="plan">${ic("plan")}Rejaga o'tish</button></div>`
+    : `<p class="small" style="color:var(--ink-2)">Zaif mavzu yo'q — barcha mavzularda natijangiz ${CONFIG.WEAK_THRESHOLD}% dan yuqori. Yangi mavzuni sinab ko'ring.</p><button class="btn btn-primary" type="button" style="margin-top:12px" data-go="quiz">${ic("play")}Yangi test</button>`;
+}
+
+/* ---------------- Plan ---------------- */
+const KIND = { theory: ["book", "ic-blue", "Takrorlash"], ask: ["bot", "ic-violet", "Tushuntirish"], practice: ["edit", "ic-amber", "Mashq"], quiz: ["quiz", "ic-green", "Test"] };
+function renderPlan() {
+  const tasks = state.plan.tasks, done = tasks.filter(t => t.done).length, pct = tasks.length ? Math.round(100 * done / tasks.length) : 0;
+  $("#planSub").textContent = tasks.length ? `Yangilangan: ${fmtDate(state.plan.updated)} · ${new Set(tasks.map(t => t.day)).size} kunlik reja` : "Test natijalaringiz asosida tuziladi";
+  ring($("#planRing"), pct, "bajarildi", "var(--green)");
+  $("#planRingTxt").textContent = `${done} / ${tasks.length} vazifa bajarildi`;
+  if (!tasks.length) { $("#planList").innerHTML = `<div class="empty">${ic("trophy")}<div><b style="color:var(--ink)">Hozircha reja bo'sh</b><br>Zaif mavzular topilmadi yoki hali test topshirilmagan.</div><button class="btn btn-primary" type="button" style="margin-top:14px" data-go="quiz">Test topshirish</button></div>`; return; }
+  const days = [...new Set(tasks.map(t => t.day))];
+  $("#planList").innerHTML = days.map(d => { const ts = tasks.filter(t => t.day === d), f = ts[0];
+    return `<div class="day-group"><h4>${d}-kun · ${esc(topicName(f.subject, f.topic))} <span class="tag red" style="margin-left:6px">${f.pct}%</span></h4>${ts.map(t => { const [i, c, lbl] = KIND[t.kind];
+      return `<div class="task ${t.done ? "done" : ""}"><button class="cb" type="button" data-toggle="${t.id}" aria-label="Bajarildi">${ic("check")}</button><div class="stat-ic ${c}" style="width:40px;height:40px">${ic(i)}</div>
+        <div style="min-width:0"><div class="tt">${esc(t.title)}</div><div class="ts">${esc(t.sub)}</div></div>
+        <div class="ta">${t.done ? `<span class="tag green">Bajarildi</span>` : `<button class="btn btn-ghost btn-sm" type="button" data-start="${t.id}">${lbl === "Test" ? "Boshlash" : lbl === "Tushuntirish" ? "So'rash" : "Ochish"}</button>`}</div></div>`; }).join("")}</div>`; }).join("");
+}
+function toggleTask(id) { const t = state.plan.tasks.find(x => x.id === id); if (!t) return; t.done = !t.done; persist(); renderPlan(); if (t.done) toast("Vazifa bajarildi — barakalla!"); }
+function startTask(id) {
+  const t = state.plan.tasks.find(x => x.id === id); if (!t) return;
+  if (t.kind === "quiz") go("quiz", { subject: t.subject, topic: t.topic, start: true });
+  else if (t.kind === "ask") go("teacher", { subject: t.subject, question: `${topicName(t.subject, t.topic)} mavzusini tushuntirib bering`, autoAsk: true });
+  else if (t.kind === "theory") openTheory(t);
+  else openPractice(t);
+}
+function openTheory(t) {
+  const l = lessonFor(t.subject, t.topic);
+  modal(`<span class="tag">${SUBJECTS[t.subject].name}</span><h3 style="margin-top:10px">${esc(l.title)}</h3><p style="color:var(--ink-2)">${esc(l.simple)}</p>
+    <ol class="steps" style="margin-top:14px">${l.steps.map(s => `<li><span>${esc(s)}</span></li>`).join("")}</ol>
+    <div class="example" style="margin-top:14px">${esc(l.example)}</div>`,
+    [["Yopish", "ghost"], ["O'qib chiqdim", "primary", () => { t.done = true; persist(); renderPlan(); toast("Nazariya takrorlandi"); }]]);
+}
+function openPractice(t) {
+  const qs = BANK.filter(q => q.s === t.subject && q.t === t.topic);
+  modal(`<span class="tag amber">Mashq</span><h3 style="margin-top:10px">${esc(topicName(t.subject, t.topic))}: mustaqil mashq</h3>
+    <p class="small muted">Har birini daftaringizda yeching, keyin javobni oching.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">${qs.map((q, i) => `<div class="rv"><div class="rq">${i + 1}. ${esc(q.q)}</div><details><summary class="small" style="cursor:pointer;color:var(--blue);font-weight:700">Javob va izoh</summary><div class="ra" style="margin-top:6px"><b>${esc(q.o[q.a])}</b> — ${esc(q.e)}</div></details></div>`).join("")}</div>`,
+    [["Yopish", "ghost"], ["Mashqni bajardim", "primary", () => { t.done = true; persist(); renderPlan(); toast("Mashq bajarildi"); }]]);
+}
+function lessonFor(s, t) {
+  const hints = { fractions: "kasr", equations: "tenglama", motion: "tezlik", newton: "nyuton", present: "present", past: "past", cell: "hujayra", body: "yurak" };
+  return LESSONS.find(l => l.s === s && l.keys.includes(hints[t])) || LESSONS.find(l => l.s === s);
+}
+
+/* ---------------- Progress ---------------- */
+function renderProgress() {
+  const o = overall(state), ss = subjectStats(state).filter(s => s.pct !== null), best = ss.slice().sort((a, b) => b.pct - a.pct)[0];
+  const hist = state.history.slice().sort((a, b) => a.date - b.date);
+  const firstHalf = hist.slice(0, Math.ceil(hist.length / 2)), secondHalf = hist.slice(Math.ceil(hist.length / 2));
+  const avgOf = arr => { const r = arr.reduce((n, h) => n + h.score, 0), t = arr.reduce((n, h) => n + h.total, 0); return t ? Math.round(100 * r / t) : 0; };
+  const growth = hist.length > 1 ? avgOf(secondHalf) - avgOf(firstHalf) : 0;
+  $("#pStats").innerHTML =
+    statCard("quiz", "ic-blue", o.quizzes, "", "Jami testlar") +
+    statCard("target", "ic-violet", o.avg, "%", "O'rtacha natija", hist.length > 1 ? { t: `${growth >= 0 ? "▲" : "▼"} ${Math.abs(growth)}% ${growth >= 0 ? "o'sish" : "pasayish"} (oxirgi testlar)`, c: growth >= 0 ? "var(--green)" : "var(--red)" } : null) +
+    statCard("trophy", "ic-green", best ? best.pct : 0, "%", best ? `Eng yaxshi fan: ${SUBJECTS[best.subject].name}` : "Eng yaxshi fan") +
+    statCard("flame", "ic-amber", streakDays(state), " kun", "O'qish seriyasi");
+  animateCounts($("#pStats"));
+  $("#lineChart").innerHTML = lineChart(hist.slice(-10).map(h => ({ v: Math.round(100 * h.score / h.total), l: new Date(h.date).getDate() + "." + String(new Date(h.date).getMonth() + 1).padStart(2, "0") })));
+  $("#barChart").innerHTML = barChart(subjectStats(state).map(s => ({ v: s.pct, l: SUBJECTS[s.subject].name, c: SUBJECTS[s.subject].color })));
+  $("#histTable").innerHTML = hist.length ? `<table><thead><tr><th>Sana</th><th>Fan</th><th>Mavzu</th><th>Natija</th><th></th></tr></thead><tbody>${hist.slice().reverse().map(h => { const p = Math.round(100 * h.score / h.total);
+      return `<tr><td>${fmtDate(h.date)}${h.demo ? ` <span class="tag amber" style="font-size:10.5px;padding:2px 7px">demo</span>` : ""}</td><td>${SUBJECTS[h.subject].name}</td><td>${esc(topicName(h.subject, h.topic))}</td><td><b style="color:${pctColor(p)}">${h.score}/${h.total} · ${p}%</b></td><td style="text-align:right"><button class="btn btn-ghost btn-sm" type="button" data-view-result="${h.id}">Ko'rish</button></td></tr>`; }).join("")}</tbody></table>`
+    : `<div class="empty">${ic("clock")}<div>Testlar tarixi bo'sh</div><button class="btn btn-primary" type="button" style="margin-top:12px" data-go="quiz">Birinchi testni topshirish</button></div>`;
+}
+function lineChart(pts) {
+  if (!pts.length) return `<div class="empty">${ic("chart")}<div>Ma'lumot yo'q</div></div>`;
+  const W = 560, H = 250, L = 36, R = 14, T = 28, B = 32, iw = W - L - R, ih = H - T - B;
+  const x = i => L + (pts.length === 1 ? iw / 2 : i * iw / (pts.length - 1)), y = v => T + ih * (1 - v / 100);
+  const line = pts.map((p, i) => `${x(i)},${y(p.v)}`).join(" ");
+  const area = `${x(0)},${T + ih} ${line} ${x(pts.length - 1)},${T + ih}`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Natijalar dinamikasi"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3aa8" stop-opacity=".28"/><stop offset="1" stop-color="#1f3aa8" stop-opacity="0"/></linearGradient></defs>
+    ${[0, 25, 50, 75, 100].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e8edf5" ${v === CONFIG.WEAK_THRESHOLD ? 'stroke-dasharray="5 5" stroke="#c9821a"' : ""}/><text x="${L - 8}" y="${y(v) + 4}" font-size="11" fill="#7b8598" text-anchor="end">${v}</text>`).join("")}
+    <polygon points="${area}" fill="url(#lg)"/><polyline points="${line}" fill="none" stroke="#1f3aa8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.v)}" r="5" fill="#fff" stroke="${pctColor(p.v).startsWith("var") ? "#1f3aa8" : pctColor(p.v)}" stroke-width="3"/><text x="${x(i)}" y="${H - 10}" font-size="11" fill="#7b8598" text-anchor="middle">${p.l}</text>`).join("")}
+  </svg>`;
+}
+function barChart(items) {
+  const W = 560, H = 250, L = 36, R = 14, T = 28, B = 32, iw = W - L - R, ih = H - T - B, bw = Math.min(70, iw / items.length * 0.5);
+  const y = v => T + ih * (1 - v / 100);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Fanlar kesimida natija">
+    ${[0, 25, 50, 75, 100].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e8edf5"/><text x="${L - 8}" y="${y(v) + 4}" font-size="11" fill="#7b8598" text-anchor="end">${v}</text>`).join("")}
+    ${items.map((it, i) => { const cx = L + iw * (i + 0.5) / items.length, v = it.v === null ? 0 : it.v;
+      return `<rect x="${cx - bw / 2}" y="${y(v)}" width="${bw}" height="${T + ih - y(v)}" rx="4" fill="${it.c}"><animate attributeName="height" from="0" to="${T + ih - y(v)}" dur=".8s" fill="freeze"/><animate attributeName="y" from="${T + ih}" to="${y(v)}" dur=".8s" fill="freeze"/></rect>
+        <text x="${cx}" y="${y(v) - 8}" font-size="13" font-weight="700" fill="#1a2233" text-anchor="middle">${it.v === null ? "—" : it.v + "%"}</text><text x="${cx}" y="${H - 10}" font-size="12" fill="#4b5568" text-anchor="middle">${it.l}</text>`; }).join("")}
+  </svg>`;
+}
+
+/* =====================================================================
+   9. MODAL
+   ===================================================================== */
+function modal(html, buttons = [["Yopish", "ghost"]]) {
+  $("#modal").innerHTML = html + `<div class="modal-actions">${buttons.map((b, i) => `<button class="btn btn-${b[1]}" type="button" data-mbtn="${i}">${b[0]}</button>`).join("")}</div>`;
+  $("#overlay").classList.add("show");
+  $$("[data-mbtn]", $("#modal")).forEach(el => el.addEventListener("click", () => { const b = buttons[+el.dataset.mbtn]; closeModal(); if (b[2]) b[2](); }));
+}
+function closeModal() { $("#overlay").classList.remove("show"); }
+
+/* =====================================================================
+   10. EVENTS (one delegated listener for all buttons)
+   ===================================================================== */
+function openSidebar() { $("#sidebar").classList.add("open"); $("#backdrop").classList.add("show"); }
+function closeSidebar() { $("#sidebar").classList.remove("open"); $("#backdrop").classList.remove("show"); }
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("button, [data-go]"); if (!el) return;
+  const d = el.dataset;
+  if (d.view) return go(d.view);
+  if (d.go) return go(d.go);
+  if (d.opt !== undefined) return answer(+d.opt);
+  if (d.chip) { $("#askInput").value = d.chip; return askAI(); }
+  if (d.retry !== undefined) { const t = convo.turns[+d.retry]; if (t) askAI(t.question); return; }
+  if (d.lesson) { const l = LESSONS.find(x => x.title === d.lesson); if (l) { $("#askSubject").value = l.s; $("#askInput").value = l.title; askAI(); } return; }
+  if (d.hist !== undefined) { const a = state.asks[+d.hist]; if (a) { $("#askSubject").value = TUTOR_SUBJECTS[a.subject] ? a.subject : "other"; renderAskChips(); $("#askInput").value = a.question; askAI(); } return; }
+  if (d.toggle) return toggleTask(d.toggle);
+  if (d.start) return startTask(d.start);
+  if (d.viewResult) { const h = state.history.find(x => x.id === d.viewResult); if (h) { modal(resultHTML(h, false)); requestAnimationFrame(() => { const r = $("#resRing"); if (r) ring(r, Math.round(100 * h.score / h.total), "natija", pctColor(Math.round(100 * h.score / h.total))); }); } return; }
+  switch (d.action) {
+    case "retry": return go("quiz", { subject: d.s, topic: d.t, start: true });
+    case "quiz-ai-retry": return startQuiz();
+    case "quiz-bank": return startQuiz(true);
+    case "explain-topic": return go("teacher", { subject: d.s, question: `${topicName(d.s, d.t)} mavzusini tushuntirib bering`, autoAsk: true });
+    case "quiz-from-answer": return go("quiz", { subject: SUBJECTS[d.s] ? d.s : "math" });
+    case "new-chat": return newConversation();
+    case "quit-quiz": return modal(`<h3>Testni to'xtatasizmi?</h3><p class="muted">Javoblar saqlanmaydi.</p>`, [["Davom etish", "ghost"], ["To'xtatish", "danger", () => { quiz = null; renderQuiz(); toast("Test to'xtatildi", "info"); }]]);
+    case "edit-profile": return editProfile();
+    case "about-ai": { AIStatus.check(); const st = AIStatus.state; return modal(`<span class="tag ${st === "ready" ? "green" : st === "demo" ? "amber" : "red"}">${st === "ready" ? "Ulangan" : st === "demo" ? "Demo rejim" : "Ulanmagan"}</span><h3 style="margin-top:10px">Gemini AI integratsiyasi</h3>
+        <p style="color:var(--ink-2)">AI O'qituvchi savollarni <b>o'z serverimiz</b> (<code>/api/tutor</code>) orqali Google Gemini'ga yuboradi. ${st === "ready" ? `Hozirgi model: <b>${esc(AIStatus.model)}</b>.` : ""}</p>
+        <ul style="margin:12px 0 0 18px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px;font-size:14px">
+          <li>API kaliti faqat serverdagi <code>.env</code> faylida saqlanadi — brauzerga hech qachon yuborilmaydi.</li>
+          <li>Suhbat davomida AI oldingi savollaringizni eslab qoladi. "Yangi suhbat" tugmasi xotirani tozalaydi.</li>
+          <li>AI ishlamasa, soxta javob ko'rsatilmaydi — sababi va yechimi yoziladi.</li>
+          <li>Test bo'limi ${BANK.length} ta tayyor savoldan foydalanadi (AI ishlatilmaydi).</li></ul>`); }
+    case "reset-demo": return modal(`<h3>Demo ma'lumotlarni tiklaysizmi?</h3><p class="muted">Hozirgi natijalaringiz o'rniga namuna ma'lumotlar yuklanadi.</p>`, [["Bekor qilish", "ghost"], ["Tiklash", "primary", () => { state = demoState(); persist(); renderProfile(); go(current); toast("Demo ma'lumotlar tiklandi"); }]]);
+    case "clear-all": return modal(`<h3>Barcha ma'lumotlarni o'chirasizmi?</h3><p class="muted">Testlar tarixi, reja va savollar o'chiriladi. Bu amalni qaytarib bo'lmaydi.</p>`, [["Bekor qilish", "ghost"], ["O'chirish", "danger", () => { state = { profile: state.profile, history: [], plan: { tasks: [], updated: Date.now() }, asks: [], askCount: 0 }; persist(); go(current); toast("Ma'lumotlar tozalandi", "trash"); }]]);
+  }
+});
+$("#overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeModal(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeModal(); closeSidebar(); }
+  if (current === "quiz" && quiz && !$("#overlay").classList.contains("show")) {
+    const k = "abcd".indexOf(e.key.toLowerCase()); if (k >= 0 && k < 4 && !quiz.answered && document.activeElement.tagName !== "SELECT") answer(k);
+    if (e.key === "Enter" && quiz.answered) { e.preventDefault(); nextQuestion(); }
+  }
+});
+$("#menuBtn").addEventListener("click", openSidebar);
+$("#backdrop").addEventListener("click", closeSidebar);
+$("#askBtn").addEventListener("click", askAI);
+$("#askClear").addEventListener("click", () => { $("#askInput").value = ""; $("#askInput").focus(); });
+$("#askHistClear").addEventListener("click", () => { state.asks = []; persist(); renderTeacher(); toast("Savollar tarixi tozalandi", "trash"); });
+$("#askSubject").addEventListener("change", renderAskChips);
+$("#askInput").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) askAI(); });
+$("#qSubject").addEventListener("change", fillTopics);
+$("#qTopic").addEventListener("change", syncCount);
+$("#qStart").addEventListener("click", () => { if (quiz && quiz.answers.length) modal(`<h3>Yangi test boshlansinmi?</h3><p class="muted">Joriy test yakunlanmagan, javoblar saqlanmaydi.</p>`, [["Bekor qilish", "ghost"], ["Yangi test", "primary", startQuiz]]); else startQuiz(); });
+$("#quizArea").addEventListener("click", e => { if (e.target.closest("#nextBtn")) nextQuestion(); });
+$("#mFilter").addEventListener("change", renderMistakes);
+$("#planRegen").addEventListener("click", () => { state.plan.tasks = buildPlan(state, state.plan.tasks); state.plan.updated = Date.now(); persist(); renderPlan(); toast("Reja so'nggi natijalar asosida yangilandi", "refresh"); });
+
+function editProfile() {
+  modal(`<h3>Profil</h3><p class="muted small">Ism va sinf faqat shu brauzerda saqlanadi.</p>
+    <div class="field" style="margin-top:14px"><label for="pfName">Ism familiya</label><input class="input" id="pfName" maxlength="40" value="${esc(state.profile.name)}"></div>
+    <div class="field" style="margin-top:12px"><label for="pfGrade">Sinf</label><input class="input" id="pfGrade" maxlength="20" value="${esc(state.profile.grade)}"></div>`,
+    [["Bekor qilish", "ghost"], ["Saqlash", "primary", () => {}]]);
+  // capture values before the modal closes
+  const saveBtn = $('[data-mbtn="1"]', $("#modal"));
+  saveBtn.addEventListener("click", () => {}, { once: true });
+  saveBtn.onclick = null;
+  saveBtn.replaceWith(saveBtn.cloneNode(true));
+  $('[data-mbtn="1"]', $("#modal")).addEventListener("click", () => {
+    const n = $("#pfName").value.trim(), g = $("#pfGrade").value.trim();
+    if (n.length < 2) { toast("Ismni kiriting", "info"); return; }
+    state.profile = { name: n, grade: g || state.profile.grade }; persist(); closeModal(); renderProfile(); go(current); toast("Profil saqlandi");
+  });
+}
+
+/* =====================================================================
+   11. START
+   ===================================================================== */
+renderProfile();
+go((location.hash || "#dashboard").slice(1));
+AIStatus.check();
+window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v !== current && VIEWS[v]) go(v); });
+</script>
+</body>
+</html>

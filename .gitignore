@@ -1,0 +1,12 @@
+# Maxfiy sozlamalar — API kalit shu yerda. HECH QACHON GitHub'ga yuklanmasin!
+.env
+.env.*
+!.env.example
+
+# Kutubxonalar (npm install qayta o'rnatadi)
+node_modules/
+
+# Tizim va log fayllari
+npm-debug.log*
+.DS_Store
+Thumbs.db
