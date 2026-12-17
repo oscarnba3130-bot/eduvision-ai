@@ -795,6 +795,8 @@ const AIStatus = {
       this.model = d.model || "";
       this.set(d.keyConfigured ? "ready" : "nokey");
     } catch { this.set("offline"); }
+    clearTimeout(this._t);
+    if (this.state === "offline") this._t = setTimeout(() => this.check(), 8000);   // server uyg'onguncha o'zi qayta tekshiradi
   },
   set(st) {
     this.state = st;
@@ -802,7 +804,7 @@ const AIStatus = {
       checking: ["wait", "Tekshirilmoqda...", "Gemini", "AI holati tekshirilmoqda..."],
       ready: ["ok", "Gemini ulangan", "Gemini", `<b>Gemini AI ulangan.</b> Javoblarni Google Gemini (${esc(this.model)}) haqiqiy vaqtda yozadi. Javoblar xato bo'lishi mumkin — muhim faktlarni darslikdan tekshiring.`],
       nokey: ["err", "API kaliti yo'q", "Kalit yo'q", "<b>API kaliti sozlanmagan.</b> Loyiha papkasidagi <code>.env</code> fayliga <code>GEMINI_API_KEY</code> ni yozing va serverni qayta ishga tushiring."],
-      offline: ["err", "Server ulanmagan", "Oflayn", "<b>Server ishlamayapti.</b> Terminalda <code>npm start</code> buyrug'ini bering va sahifani <code>http://localhost:3000</code> manzilidan oching."],
+      offline: ["wait", "Server uyg'onmoqda...", "Kuting", "<b>Server uyg'onmoqda.</b> Saytga uzoq vaqt hech kim kirmasa, server uxlab qoladi va 30–60 soniyada qayta yoqiladi. Sahifa o'zi tekshirib turadi."],
       demo: ["", "Demo rejim", "Demo", "<b>Demo rejim.</b> Javoblar oldindan tayyorlangan materiallardan olinadi, haqiqiy AI ishlatilmaydi."]
     }[st];
     const pill = $("#statusPill"); pill.className = "demo-pill " + V[0]; pill.querySelector("span").textContent = V[1];
@@ -838,11 +840,11 @@ const AIService = {
       data = await res.json().catch(() => null);
     } catch (e) {
       if (e.name === "AbortError") throw new AIError("TIMEOUT", "Javob juda uzoq kutildi.", "Internet aloqasini tekshirib, qayta urinib ko'ring.");
-      throw new AIError("SERVER_OFFLINE", "Darsdosh serveriga ulanib bo'lmadi.", "Server yopilgan bo'lishi mumkin. Terminalda npm start buyrug'ini qayta bering.");
+      throw new AIError("SERVER_OFFLINE", "Server hozir uyg'onmoqda.", "30–60 soniya kuting va «Qayta urinish» tugmasini bosing.");
     } finally { clearTimeout(timer); }
     if (!res.ok || !data || !data.ok) {
       const er = (data && data.error) || {};
-      throw new AIError(er.code || "HTTP_" + res.status, er.message || `Server xatosi (${res.status}).`, er.hint || "Server terminalidagi xabarni ko'ring.");
+      throw new AIError(er.code || "HTTP_" + res.status, er.message || ([502, 503, 504].includes(res.status) ? "Server hozir uyg'onmoqda." : `Server xatosi (${res.status}).`), er.hint || "Biroz kutib, qayta urinib ko'ring.");
     }
     return Object.assign({ mode: "api", matched: true, related: [] }, data.answer, { interactionId: data.interactionId, model: data.model });
   },
@@ -873,7 +875,7 @@ const QuizService = {
       data = await res.json().catch(() => null);
     } catch (e) {
       if (e.name === "AbortError") throw new AIError("TIMEOUT", "Test tuzish juda uzoq davom etdi.", "Savollar sonini kamaytirib, qayta urinib ko'ring.");
-      throw new AIError("SERVER_OFFLINE", "Darsdosh serveriga ulanib bo'lmadi.", "Terminalda npm start buyrug'ini qayta bering.");
+      throw new AIError("SERVER_OFFLINE", "Server hozir uyg'onmoqda.", "30–60 soniya kuting va qayta urinib ko'ring.");
     } finally { clearTimeout(timer); }
     if (!res.ok || !data || !data.ok) { const er = (data && data.error) || {}; throw new AIError(er.code || "HTTP_" + res.status, er.message || "Server xatosi.", er.hint || ""); }
     const stamp = Date.now().toString(36);
