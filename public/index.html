@@ -400,7 +400,7 @@ tbody tr:hover td{background:var(--sheet-2)}
     <div class="sidebar-foot">
       <button class="user-card" type="button" data-action="edit-profile">
         <div class="avatar" id="avatar">A</div>
-        <div><div class="n" id="userName">Aziza Karimova</div><div class="c" id="userClass">8-“B” sinf o'quvchisi</div></div>
+        <div><div class="n" id="userName">Mehmon</div><div class="c" id="userClass">Ismingizni kiriting</div></div>
         <svg class="icon" style="margin-left:auto;color:var(--ink-3)"><use href="#i-edit"/></svg>
       </button>
     </div>
@@ -926,7 +926,7 @@ function demoState() {
     mk(1, "math", "fractions", [["m1", 1], ["m2", 1], ["m3", 0], ["m4", 3]])
   ];
   const history = raw.map(h => ({ id: h.id, date: h.date, subject: h.subject, topic: h.topic, answers: h.answers, score: h.score, total: h.answers.length, demo: true }));
-  const s = { profile: { name: "Aziza Karimova", grade: "8-“B” sinf" }, history, plan: { tasks: [], updated: now }, asks: [], askCount: 6, isDemo: true };
+  const s = { profile: { name: "Namuna o'quvchi", grade: "8-sinf" }, history, plan: { tasks: [], updated: now }, asks: [], askCount: 6, isDemo: true };
   s.plan.tasks = buildPlan(s, []);
   s.plan.tasks.slice(0, 2).forEach(t => t.done = true);
   return s;
@@ -1017,7 +1017,14 @@ function animateCounts(root) { $$("[data-count]", root).forEach(el => countUp(el
 /* =====================================================================
    7. STATE + ROUTER
    ===================================================================== */
-let state = Store.load() || demoState();
+function freshState() {
+  const s = { profile: { name: "", grade: "" }, history: [], plan: { tasks: [], updated: Date.now() }, asks: [], askCount: 0 };
+  s.plan.tasks = buildPlan(s, []);
+  return s;
+}
+let state = Store.load() || freshState();
+if (state.isDemo && !state.history.some(h => !h.demo)) state = freshState();   // eski "Aziza" namunasini tozalash
+if (!state.profile) state.profile = { name: "", grade: "" };
 Store.save(state);
 function registerAiQuestions() { for (const [id, q] of Object.entries(state.aiQ || {})) BANK_BY_ID[id] = q; }
 function pruneAiQuestions() {      // faqat tarixda ishlatilgan AI savollarini saqlaymiz
@@ -1063,13 +1070,13 @@ function go(view, opts = {}) {
    8. VIEWS
    ===================================================================== */
 function renderProfile() {
-  $("#userName").textContent = state.profile.name;
-  $("#userClass").textContent = state.profile.grade + " o'quvchisi";
+  $("#userName").textContent = state.profile.name || "Mehmon";
+  $("#userClass").textContent = state.profile.grade ? state.profile.grade + " o'quvchisi" : "Ismingizni kiriting";
   $("#avatar").textContent = (state.profile.name.trim()[0] || "?").toUpperCase();
 }
 
 function renderDashboard() {
-  const o = overall(state), first = state.profile.name.split(" ")[0], st = streakDays(state);
+  const o = overall(state), first = (state.profile.name || "do'stim").split(" ")[0], st = streakDays(state);
   const tasks = state.plan.tasks, done = tasks.filter(t => t.done).length, planPct = tasks.length ? Math.round(100 * done / tasks.length) : 0;
   const h = new Date().getHours(), hello = h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
   $("#welcome").textContent = `${hello}, ${first}!`;
@@ -1474,7 +1481,7 @@ document.addEventListener("click", e => {
     case "clear-all": return modal(`<h3>Barcha ma'lumotlarni o'chirasizmi?</h3><p class="muted">Testlar tarixi, reja va savollar o'chiriladi. Bu amalni qaytarib bo'lmaydi.</p>`, [["Bekor qilish", "ghost"], ["O'chirish", "danger", () => { state = { profile: state.profile, history: [], plan: { tasks: [], updated: Date.now() }, asks: [], askCount: 0 }; persist(); go(current); toast("Ma'lumotlar tozalandi", "trash"); }]]);
   }
 });
-$("#overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeModal(); });
+$("#overlay").addEventListener("click", e => { if (e.target.id === "overlay" && !$("#overlay").dataset.lock) closeModal(); });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeModal(); closeSidebar(); }
   if (current === "quiz" && quiz && !$("#overlay").classList.contains("show")) {
@@ -1516,8 +1523,29 @@ function editProfile() {
 /* =====================================================================
    11. START
    ===================================================================== */
+function askNameFirst() {
+  const opts = Array.from({ length: 11 }, (_, i) => `<option value="${i + 1}"${i === 7 ? " selected" : ""}>${i + 1}-sinf</option>`).join("");
+  $("#modal").innerHTML = `<h3>Xush kelibsiz! 👋</h3><p class="muted">Darsdosh AI sizga shaxsiy yordamchi bo'lishi uchun ismingiz va sinfingizni yozing.</p>
+    <div class="field" style="margin-top:14px"><label for="wName">Ism familiya</label><input class="input" id="wName" maxlength="40" placeholder="Masalan: Ali Valiyev" autocomplete="name"></div>
+    <div class="field" style="margin-top:12px"><label for="wGrade">Sinf</label><select class="input" id="wGrade">${opts}</select></div>
+    <p class="muted small" style="margin-top:10px">Ma'lumotlar faqat shu qurilmada saqlanadi.</p>
+    <div class="modal-actions"><button class="btn btn-primary" type="button" id="wSave">Boshlash</button></div>`;
+  $("#overlay").dataset.lock = "1";
+  $("#overlay").classList.add("show");
+  const save = () => {
+    const n = $("#wName").value.trim().replace(/\s+/g, " ");
+    if (n.length < 2) { toast("Iltimos, ismingizni yozing", "info"); $("#wName").focus(); return; }
+    state.profile = { name: n, grade: $("#wGrade").value + "-sinf" };
+    persist(); delete $("#overlay").dataset.lock; closeModal(); renderProfile(); go(current); toast("Xush kelibsiz, " + n.split(" ")[0] + "!");
+  };
+  $("#wSave").addEventListener("click", save);
+  $("#wName").addEventListener("keydown", e => { if (e.key === "Enter") save(); });
+  setTimeout(() => $("#wName").focus(), 50);
+}
+
 renderProfile();
 go((location.hash || "#dashboard").slice(1));
+if (!state.profile.name) askNameFirst();
 AIStatus.check();
 window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v !== current && VIEWS[v]) go(v); });
 </script>
