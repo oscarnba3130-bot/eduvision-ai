@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#17266e">
 <!--GOOGLE_VERIFICATION-->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <title>Darsdosh AI — o'zbek tilida AI o'qituvchi va onlayn testlar</title>
 <style>
 /* ============================================================
@@ -1072,7 +1073,9 @@ function go(view, opts = {}) {
 function renderProfile() {
   $("#userName").textContent = state.profile.name || "Mehmon";
   $("#userClass").textContent = state.profile.grade ? state.profile.grade + " o'quvchisi" : "Ismingizni kiriting";
-  $("#avatar").textContent = (state.profile.name.trim()[0] || "?").toUpperCase();
+  const av = $("#avatar"), pic = state.profile.picture;
+  if (pic) { av.innerHTML = `<img src="${esc(pic)}" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`; }
+  else av.textContent = ((state.profile.name || "").trim()[0] || "?").toUpperCase();
 }
 
 function renderDashboard() {
@@ -1507,26 +1510,47 @@ function editProfile() {
   modal(`<h3>Profil</h3><p class="muted small">Ism va sinf faqat shu brauzerda saqlanadi.</p>
     <div class="field" style="margin-top:14px"><label for="pfName">Ism familiya</label><input class="input" id="pfName" maxlength="40" value="${esc(state.profile.name)}"></div>
     <div class="field" style="margin-top:12px"><label for="pfGrade">Sinf</label><input class="input" id="pfGrade" maxlength="20" value="${esc(state.profile.grade)}"></div>`,
-    [["Bekor qilish", "ghost"], ["Saqlash", "primary", () => {}]]);
+    [["Akkauntdan chiqish", "ghost", () => { const g = state.profile.grade; state.profile = { name: "", grade: g }; persist(); renderProfile(); try { google.accounts.id.disableAutoSelect(); } catch (e) {} askNameFirst(); }], ["Bekor qilish", "ghost"], ["Saqlash", "primary", () => {}]]);
   // capture values before the modal closes
-  const saveBtn = $('[data-mbtn="1"]', $("#modal"));
+  const saveBtn = $('[data-mbtn="2"]', $("#modal"));
   saveBtn.addEventListener("click", () => {}, { once: true });
   saveBtn.onclick = null;
   saveBtn.replaceWith(saveBtn.cloneNode(true));
-  $('[data-mbtn="1"]', $("#modal")).addEventListener("click", () => {
+  $('[data-mbtn="2"]', $("#modal")).addEventListener("click", () => {
     const n = $("#pfName").value.trim(), g = $("#pfGrade").value.trim();
     if (n.length < 2) { toast("Ismni kiriting", "info"); return; }
-    state.profile = { name: n, grade: g || state.profile.grade }; persist(); closeModal(); renderProfile(); go(current); toast("Profil saqlandi");
+    state.profile = Object.assign({}, state.profile, { name: n, grade: g || state.profile.grade }); persist(); closeModal(); renderProfile(); go(current); toast("Profil saqlandi");
   });
 }
 
 /* =====================================================================
    11. START
    ===================================================================== */
+const GOOGLE_CLIENT_ID = "1081891486028-fblsirk28era2jvgmmvv65kpcl88p7si.apps.googleusercontent.com";
+function decodeJwt(t) {
+  const b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(b + "===".slice((b.length + 3) % 4));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+}
+function renderGoogleButton(box, onUser, tries = 0) {
+  if (!window.google || !google.accounts || !google.accounts.id) {
+    if (tries < 40) setTimeout(() => renderGoogleButton(box, onUser, tries + 1), 250);
+    else box.innerHTML = "";
+    return;
+  }
+  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, ux_mode: "popup", callback: r => {
+    try { const p = decodeJwt(r.credential); onUser({ name: p.name || p.given_name || p.email.split("@")[0], email: p.email, picture: p.picture || "" }); }
+    catch (e) { toast("Google bilan kirishda xato. Ismingizni qo'lda yozing", "info"); }
+  } });
+  google.accounts.id.renderButton(box, { theme: "filled_blue", size: "large", shape: "pill", text: "signin_with", locale: "uz", width: 280 });
+}
+
 function askNameFirst() {
   const opts = Array.from({ length: 11 }, (_, i) => `<option value="${i + 1}"${i === 7 ? " selected" : ""}>${i + 1}-sinf</option>`).join("");
   $("#modal").innerHTML = `<h3>Xush kelibsiz! 👋</h3><p class="muted">Darsdosh AI sizga shaxsiy yordamchi bo'lishi uchun ismingiz va sinfingizni yozing.</p>
-    <div class="field" style="margin-top:14px"><label for="wName">Ism familiya</label><input class="input" id="wName" maxlength="40" placeholder="Masalan: Ali Valiyev" autocomplete="name"></div>
+    <div id="gBtn" style="display:flex;justify-content:center;margin-top:16px;min-height:44px"></div>
+    <div class="muted small" style="text-align:center;margin:12px 0 2px">yoki ismingizni o'zingiz yozing</div>
+    <div class="field" style="margin-top:8px"><label for="wName">Ism familiya</label><input class="input" id="wName" maxlength="40" placeholder="Masalan: Ali Valiyev" autocomplete="name"></div>
     <div class="field" style="margin-top:12px"><label for="wGrade">Sinf</label><select class="input" id="wGrade">${opts}</select></div>
     <p class="muted small" style="margin-top:10px">Ma'lumotlar faqat shu qurilmada saqlanadi.</p>
     <div class="modal-actions"><button class="btn btn-primary" type="button" id="wSave">Boshlash</button></div>`;
@@ -1535,9 +1559,15 @@ function askNameFirst() {
   const save = () => {
     const n = $("#wName").value.trim().replace(/\s+/g, " ");
     if (n.length < 2) { toast("Iltimos, ismingizni yozing", "info"); $("#wName").focus(); return; }
-    state.profile = { name: n, grade: $("#wGrade").value + "-sinf" };
+    state.profile = Object.assign({}, gUser || {}, { name: n, grade: $("#wGrade").value + "-sinf" });
     persist(); delete $("#overlay").dataset.lock; closeModal(); renderProfile(); go(current); toast("Xush kelibsiz, " + n.split(" ")[0] + "!");
   };
+  let gUser = null;
+  renderGoogleButton($("#gBtn"), u => {
+    gUser = u; $("#wName").value = u.name;
+    $("#gBtn").innerHTML = `<div class="tag" style="font-size:13px;padding:8px 12px">✔ ${esc(u.email)} bilan kirildi</div>`;
+    toast("Google akkaunt ulandi. Sinfingizni tanlab, «Boshlash»ni bosing");
+  });
   $("#wSave").addEventListener("click", save);
   $("#wName").addEventListener("keydown", e => { if (e.key === "Enter") save(); });
   setTimeout(() => $("#wName").focus(), 50);
