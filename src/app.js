@@ -1,5 +1,5 @@
 // =====================================================================
-// EDUVISION AI — Express ilovasi (sahifa + /api/tutor + /api/health)
+// Darsdosh AI — Express ilovasi (sahifa + /api/tutor + /api/health)
 // =====================================================================
 import express from "express";
 import fs from "node:fs";

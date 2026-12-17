@@ -32,7 +32,7 @@ test("health: kalit holatini aytadi, kalitning o'zini bermaydi", async () => {
 test("index.html beriladi va ichida API kalit yo'q", async () => {
   const s = await start(null);
   const html = await (await fetch(s.base + "/")).text();
-  assert.match(html, /EDUVISION/);
+  assert.match(html, /Darsdosh/);
   assert.doesNotMatch(html, /AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z_-]{20,}|GEMINI_API_KEY\s*=/);
   s.close();
 });

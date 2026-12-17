@@ -1,5 +1,5 @@
 // =====================================================================
-// EDUVISION AI — serverni ishga tushirish fayli
+// Darsdosh AI — serverni ishga tushirish fayli
 // Ishga tushirish:  npm start   →   http://localhost:3000
 // =====================================================================
 import "dotenv/config";                       // .env faylidagi sozlamalarni o'qiydi
@@ -21,7 +21,7 @@ const app = createApp({
 });
 
 const server = app.listen(PORT, () => {
-  console.log("\n  EDUVISION AI ishga tushdi");
+  console.log("\n  Darsdosh AI ishga tushdi");
   console.log(`  Brauzerda oching:  http://localhost:${PORT}`);
   console.log(`  Gemini modeli:     ${MODEL}`);
   console.log(client

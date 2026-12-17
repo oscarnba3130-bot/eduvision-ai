@@ -1,7 +1,7 @@
 {
   "name": "eduvision-ai",
   "version": "1.0.0",
-  "description": "EDUVISION AI — Gemini bilan ishlaydigan ta'lim platformasi",
+  "description": "Darsdosh AI — Gemini bilan ishlaydigan ta'lim platformasi",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

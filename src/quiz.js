@@ -1,5 +1,5 @@
 // =====================================================================
-// EDUVISION AI — Aqlli test: Gemini har safar YANGI savollar tuzadi
+// Darsdosh AI — Aqlli test: Gemini har safar YANGI savollar tuzadi
 // =====================================================================
 import { classifyError, TutorError } from "./tutor.js";
 

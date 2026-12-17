@@ -1,5 +1,5 @@
 // =====================================================================
-// EDUVISION AI — AI O'qituvchi (Gemini Interactions API)
+// Darsdosh AI — AI O'qituvchi (Gemini Interactions API)
 // Bu fayl faqat SERVERDA ishlaydi. API kaliti brauzerga hech qachon yuborilmaydi.
 // =====================================================================
 
@@ -28,7 +28,7 @@ const LEVELS = {
 // chunki Interactions API'da system_instruction faqat joriy so'rovga tegishli).
 export function systemInstruction({ subject, grade, level }) {
   return [
-    "Sen EDUVISION AI platformasidagi mehribon va sabrli maktab o'qituvchisisan.",
+    "Sen Darsdosh AI platformasidagi mehribon va sabrli maktab o'qituvchisisan.",
     "Har doim O'ZBEK TILIDA (lotin yozuvida) javob ber. Ingliz yoki rus tili darsida misollar o'sha tilda bo'lishi mumkin, lekin tushuntirish o'zbekcha.",
     `O'quvchi ${grade}-sinfda o'qiydi. Tushuntirishni shu yoshga mosla.`,
     `Tanlangan fan: ${SUBJECTS[subject] || SUBJECTS.other}. Agar savol boshqa fanga tegishli bo'lsa ham, unga javob ber.`,
