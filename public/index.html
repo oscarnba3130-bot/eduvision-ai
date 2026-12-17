@@ -11,6 +11,10 @@
 <meta property="og:description" content="Savol bering, tushuntirish oling, yangi testlar ishlang va xatolaringizni tahlil qiling — o'zbek tilida.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#17266e">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Darsdosh AI">
 <!--GOOGLE_VERIFICATION-->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <title>Darsdosh AI — o'zbek tilida AI o'qituvchi va onlayn testlar</title>
@@ -1576,6 +1580,7 @@ function askNameFirst() {
 renderProfile();
 go((location.hash || "#dashboard").slice(1));
 if (!state.profile.name) askNameFirst();
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 AIStatus.check();
 window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v !== current && VIEWS[v]) go(v); });
 </script>
