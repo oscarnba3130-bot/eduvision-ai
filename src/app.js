@@ -3,6 +3,7 @@
 // =====================================================================
 import express from "express";
 import fs from "node:fs";
+import zlib from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createTutor, SUBJECTS, TutorError } from "./tutor.js";
@@ -108,6 +109,13 @@ export function createApp({ client, model, timeoutMs, maxPerMinute = 20, log = c
     res.type("html").send(code ? indexHtml.replace("<!--GOOGLE_VERIFICATION-->", `<meta name="google-site-verification" content="${code}">`) : indexHtml);
   });
 
-  app.use(express.static(PUBLIC_DIR, { index: "index.html" }));
+  let bankGz = null;
+    try { bankGz = zlib.gzipSync(fs.readFileSync(path.join(PUBLIC_DIR, "bank.js")), { level: 9 }); } catch {}
+      app.get("/bank.js", (req, res, next) => {
+          if (!bankGz || !/gzip/.test(req.headers["accept-encoding"] || "")) return next();
+              res.set({ "Content-Type": "application/javascript; charset=utf-8", "Content-Encoding": "gzip", "Vary": "Accept-Encoding", "Cache-Control": "no-cache" });
+                  res.send(bankGz);
+                    });
+                      app.use(express.static(PUBLIC_DIR, { index: "index.html" }));
   return app;
 }

@@ -1,4 +1,5 @@
 import { writeFileSync } from "node:fs";
+import { makeBio } from "./bio-facts.mjs";
 let seed = 20261217;
 const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
 const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
@@ -23,7 +24,7 @@ function fill(prefix, s, t, target, gens) {
   while (n < target && guard++ < target * 60) if (pick(gens)()) n++;
 }
 const F = (n, d) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n) : `${n}/${d}`; };
-fill("bm", "math", "fractions", 200, [
+fill("bm", "math", "fractions", 500, [
   () => { const d = ri(3, 12), a = ri(1, d - 2), b = ri(1, d - a - 1);
          return add("bm", "math", "fractions", `${a}/${d} + ${b}/${d} nechaga teng?`, F(a + b, d), [`${a + b}/${2 * d}`, F(a * b, d), F(a + b + 1, d)],
                     `Maxrajlar bir xil, shuning uchun faqat suratlar qo'shiladi: ${a} + ${b} = ${a + b}. Javob: ${F(a + b, d)}.`,
@@ -64,7 +65,7 @@ fill("bm", "math", "fractions", 200, [
          return add("bm", "math", "fractions", `Qaysi kasr katta: ${a}/${b} yoki ${c}/${d}?`, big, [big === `${a}/${b}` ? `${c}/${d}` : `${a}/${b}`, "Ular teng", "Taqqoslab bo'lmaydi"],
                     `Umumiy maxraj ${b * d}: ${a}/${b} = ${a * d}/${b * d}, ${c}/${d} = ${c * b}/${b * d}. Surati katta kasr — ${big}.`); }
   ]);
-fill("bq", "math", "equations", 200, [
+fill("bq", "math", "equations", 500, [
   () => { const a = ri(2, 9), x = ri(-9, 15), b = ri(1, 30), c = a * x + b;
          return add("bq", "math", "equations", `${a}x + ${b} = ${c} tenglamani yeching.`, `x = ${x}`, [`x = ${c - b}`, `x = ${(c + b) / a % 1 ? x + 2 : (c + b) / a}`, `x = ${-x || x + 1}`],
                     `${b} ni o'ng tomonga o'tkazamiz: ${a}x = ${c} − ${b} = ${c - b}. Keyin ${a} ga bo'lamiz: x = ${x}.`,
@@ -87,7 +88,7 @@ fill("bq", "math", "equations", 200, [
   () => { const x = ri(3, 30), b = ri(2, 40), c = x + b;
          return add("bq", "math", "equations", `x + ${b} = ${c} bo'lsa, x nechaga teng?`, x, [c + b, x - 1, b], `x = ${c} − ${b} = ${x}.`); }
   ]);
-fill("bp", "physics", "motion", 150, [
+fill("bp", "physics", "motion", 500, [
   () => { const v = ri(2, 30), t = ri(2, 20), s = v * t;
          return add("bp", "physics", "motion", `Jism ${s} m masofani ${t} s da bosib o'tdi. Uning tezligi qancha?`, `${v} m/s`, [`${s * t} m/s`, `${v + 2} m/s`, `${dec(t / s)} m/s`],
                     `Tezlik = masofa : vaqt. v = ${s} : ${t} = ${v} m/s.`, { [`${s * t} m/s`]: "Masofa vaqtga ko'paytirilmaydi, bo'linadi." }); },
@@ -132,7 +133,7 @@ const NEWTON = [
   ["Butun olam tortishish qonunini kim kashf etgan?", "Isaak Nyuton", "Albert Eynshteyn", "Galileo Galiley", "Arximed", "Butun olam tortishish qonuni Isaak Nyuton nomi bilan bog'liq."]
   ];
 NEWTON.forEach(([q, r, a, b, c, e]) => add("bn", "physics", "newton", q, r, [a, b, c], e));
-fill("bn", "physics", "newton", 130, [
+fill("bn", "physics", "newton", 480, [
   () => { const m = ri(1, 50), a = ri(1, 12);
          return add("bn", "physics", "newton", `${m} kg massali jism ${a} m/s² tezlanish bilan harakatlanmoqda. Unga qancha kuch ta'sir qilmoqda?`, `${m * a} N`, [`${m + a} N`, `${dec(m / a)} N`, `${m * a * 10} N`],
                     `F = m · a = ${m} · ${a} = ${m * a} N.`); },
@@ -152,7 +153,7 @@ const TIME = ["every day", "on Sundays", "every morning", "after school", "in th
 const HE = ["He", "She", "My brother", "Tom", "My mother", "The teacher", "Ali", "My sister"], THEY = ["I", "You", "We", "They", "My parents", "The students", "My friends"];
 const pt = v => { const m = { go: "went", have: "had", do: "did", eat: "ate", swim: "swam", teach: "taught", write: "wrote", speak: "spoke", buy: "bought", catch: "caught", read: "read", drink: "drank", "get up": "got up" }; if (m[v]) return m[v];
                  if (v === "listen to") return "listened to"; if (/[^aeiou]y$/.test(v)) return v.slice(0, -1) + "ied"; if (v.endsWith("e")) return v + "d"; return v + "ed"; };
-fill("be", "english", "present", 150, [
+fill("be", "english", "present", 500, [
   () => { const [v, v3] = pick(V3), s = pick(HE), tm = pick(TIME);
          return add("be", "english", "present", `${s} ___ ${OBJ[v]} ${tm}.`, v3, [v, v.split(" ")[0] + "ing" + (v.includes(" ") ? " " + v.split(" ")[1] : ""), pt(v)],
                     `${s} — uchinchi shaxs birlik. Present Simple'da fe'lga -s/-es qo'shiladi: ${v3}.`, { [v]: "He/She/It bilan fe'lga -s/-es qo'shilishi kerak.", [pt(v)]: "Bu Past Simple shakli, lekin gapda doimiy odat aytilmoqda." }); },
@@ -178,7 +179,7 @@ const PV = [["go", "went"], ["see", "saw"], ["eat", "ate"], ["buy", "bought"], [
 const POBJ = { go: "to the park", see: "a film", eat: "pizza", buy: "a new book", write: "a letter", take: "a photo", make: "a cake", come: "home late", drink: "some juice", swim: "in the river", have: "lunch", do: "homework", get: "a present", give: "him a pen", find: "the keys", think: "about it", teach: "the class", catch: "a fish", run: "very fast", sit: "near the window", speak: "to the teacher", break: "the glass", begin: "the lesson", sing: "a song", fly: "to Samarkand", know: "the answer", leave: "the house at 8", meet: "an old friend", bring: "flowers", sleep: "well", tell: "a story", play: "chess", study: "maths", stop: "the car", visit: "the museum", watch: "a cartoon", cry: "a lot", plan: "a trip", live: "in Bukhara", dance: "at the party", clean: "the kitchen", help: "my mother" };
 const PAST = ["yesterday", "last week", "last night", "two days ago", "last summer", "in 2020", "last Monday"];
 const bad = (v, p) => (p.endsWith("ed") ? v + "s" : v.replace(/e?$/, "ed"));
-fill("bt", "english", "past", 150, [
+fill("bt", "english", "past", 500, [
   () => { const [v, p] = pick(PV), s = pick([...HE, ...THEY]), tm = pick(PAST);
          return add("bt", "english", "past", `${s} ___ ${POBJ[v]} ${tm}.`, p, [v, bad(v, p), v + "ing"],
                     `"${tm}" o'tgan zamonni bildiradi, shuning uchun Past Simple: ${v} → ${p}.`, { [v]: "Bu hozirgi zamon shakli — o'tgan zamon kerak." }); },
@@ -249,6 +250,7 @@ const BODY = [
   ];
 CELL.forEach(([q, r, a, b, c, e]) => add("bc", "biology", "cell", q, r, [a, b, c], e));
 BODY.forEach(([q, r, a, b, c, e]) => add("bb", "biology", "body", q, r, [a, b, c], e));
+makeBio(add, pick);
 const by = {}; out.forEach(q => { by[q.s + ":" + q.t] = (by[q.s + ":" + q.t] || 0) + 1; });
 writeFileSync(new URL("../public/bank.js", import.meta.url),
               "// Avtomatik yasalgan — scripts/make-bank.mjs\nwindow.EXTRA_BANK=" + JSON.stringify(out) + ";\n");
