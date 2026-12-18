@@ -75,15 +75,19 @@
     return d;
   }
   function pool(s, t) { return BANK.filter(q => q.s === s && q.t === t && !q.ai); }
-  function steps(s, t) {
-    const n = Math.floor(pool(s, t).length / LESSON_Q), out = [];
-    for (let u = 0; u * PER_UNIT < n; u++) {
-      const ls = []; for (let k = 0; k < PER_UNIT && u * PER_UNIT + k < n; k++) ls.push(u * PER_UNIT + k);
-      ls.forEach((l, i) => { out.push({ type: "lesson", unit: u, lesson: l }); if (i === 2) out.push({ type: "chest", unit: u }); });
-      out.push({ type: "review", unit: u, lessons: ls });
-    }
-    return out;
-  }
+function steps(s) {
+  const topics = Object.keys(SUBJECTS[s].topics), per = {}, out = [];
+  topics.forEach(t => { per[t] = Math.floor(pool(s, t).length / LESSON_Q); });
+  let u = 0;
+  for (let r = 0; topics.some(t => r * PER_UNIT < per[t]); r++) topics.forEach(t => {
+    const n = per[t]; if (r * PER_UNIT >= n) return;
+    const ls = []; for (let k = 0; k < PER_UNIT && r * PER_UNIT + k < n; k++) ls.push(r * PER_UNIT + k);
+    ls.forEach((l, i) => { out.push({ type: "lesson", unit: u, t, r, lesson: l }); if (i === 2) out.push({ type: "chest", unit: u, t, r }); });
+    out.push({ type: "review", unit: u, t, r, lessons: ls }); u++;
+  });
+  return out;
+}
+function tcolor(s, t) { return COLORS[(Object.keys(SUBJECTS).indexOf(s) * 2 + Object.keys(SUBJECTS[s].topics).indexOf(t)) % COLORS.length]; }
   let audio = null;
   function beep(ok) {
     try {
@@ -96,19 +100,18 @@
   }
   function render() {
     const d = D(), s = SUBJECTS[d.subject] ? d.subject : "math", topics = Object.keys(SUBJECTS[s].topics);
-    const t = topics.includes(d.topic[s]) ? d.topic[s] : topics[0], key = s + ":" + t, list = steps(s, t), at = d.steps[key] || 0;
-    const ti = topics.indexOf(t), uc = COLORS[(Object.keys(SUBJECTS).indexOf(s) * 2 + ti) % COLORS.length];
+  const key = s + ":all", list = steps(s), at = d.steps[key] || 0, curT = (list[Math.min(at, list.length - 1)] || {}).t;
     const goal = Math.min(100, Math.round(100 * d.daily.xp / DAILY_GOAL));
     let html = `<div class="dl-top"><div class="dl-subj">${Object.keys(SUBJECTS).map(k => `<button type="button" data-pa="subj" data-k="${k}" class="${k === s ? "on" : ""}">${EMO[k] || "📘"} ${esc(SUBJECTS[k].name)}</button>`).join("")}</div>
     <span class="dl-stat fire" title="Ketma-ket kunlar">🔥 ${streakDays(state)}</span><span class="dl-stat xp" title="Jami XP">⚡ ${d.xp}</span><span class="dl-stat gem" title="Olmoslar">💎 ${d.gems}</span><span class="dl-stat heart" title="Yuraklar">❤️ ${d.hearts}</span></div>
     <div class="dl-goal"><b style="white-space:nowrap">🎯 Kunlik maqsad</b><div class="bar"><i style="width:${goal}%"></i></div><b style="color:#ffc800">${d.daily.xp}/${DAILY_GOAL} XP</b></div>
-    <div class="dl-tabs" style="--uc:${uc}">${topics.map(k => `<button type="button" data-pa="topic" data-k="${k}" class="${k === t ? "on" : ""}">${esc(SUBJECTS[s].topics[k])}</button>`).join("")}</div>`;
-    let unit = -1;
+    <div class="dl-tabs">${topics.map(k => `<button type="button" data-pa="topic" data-k="${k}" title="Shu mavzuning navbatdagi bo'limiga o'tish" style="--uc:${tcolor(s, k)}" class="${k === curT ? "on" : ""}">${esc(SUBJECTS[s].topics[k])}</button>`).join("")}</div>`;
+  let unit = -1, uc = "";
     list.forEach((st, i) => {
       if (st.unit !== unit) {
         if (unit >= 0) html += `</div>`;
-        unit = st.unit;
-        html += `<div class="dl-unit" style="background:${uc}"><div><b>${unit + 1}-bo'lim</b><span>${esc(SUBJECTS[s].topics[t])}</span></div><span style="font-size:30px">${EMO[s] || "📘"}</span></div><div class="dl-nodes">`;
+      unit = st.unit; uc = tcolor(s, st.t);
+      html += `<div class="dl-unit" data-t="${st.t}" data-u="${unit}" style="background:${uc}"><div><b>${unit + 1}-bo'lim${st.r ? ` · ${st.r + 1}-qism` : ""}</b><span>${esc(SUBJECTS[s].topics[st.t])}</span></div><span style="font-size:30px">${EMO[s] || "📘"}</span></div><div class="dl-nodes">`;
       }
       const x = Math.round(Math.sin(i * 0.9) * 70), cls = i < at ? "done" : i === at ? "cur" : "lock";
       const icon = st.type === "chest" ? "🎁" : st.type === "review" ? "🏆" : i < at ? "✔" : "★";
@@ -116,14 +119,14 @@
       html += `<button type="button" class="dl-node ${cls}" style="left:${x}px;${cls === "cur" ? `--nc:${uc};--ns:rgba(0,0,0,.25)` : ""}" data-pa="node" data-i="${i}">${tip}${icon}</button>`;
     });
     html += `</div>`;
-    if (!list.length) html += `<div class="empty">Bu mavzu uchun hali savollar yetarli emas.</div>`;
+  if (!list.length) html += `<div class="empty">Bu fan uchun hali savollar yetarli emas.</div>`;
     $("#view-path").innerHTML = html;
     const cur = $("#view-path .dl-node.cur"); if (cur) setTimeout(() => cur.scrollIntoView({ block: "center", behavior: "smooth" }), 60);
   }
   function openNode(i) {
-    const d = D(), s = d.subject, t = d.topic[s] || Object.keys(SUBJECTS[s].topics)[0], key = s + ":" + t, list = steps(s, t), at = d.steps[key] || 0;
+  const d = D(), s = SUBJECTS[d.subject] ? d.subject : "math", key = s + ":all", list = steps(s), at = d.steps[key] || 0;
     if (i > at) return toast("Avval oldingi darslarni tugating", "info");
-    const st = list[i]; if (!st) return;
+  const st = list[i]; if (!st) return; const t = st.t;
     if (st.type === "chest") {
       if (i < at) return toast("Bu sandiq allaqachon ochilgan", "info");
       d.gems += 15; d.steps[key] = at + 1; persist(); beep(true); confetti(); toast("Sandiqdan 15 💎 olmos chiqdi!"); return render();
@@ -224,7 +227,11 @@
     const b = e.target.closest("#view-path [data-pa]"); if (!b) return; e.stopPropagation();
     const d = D(), a = b.dataset.pa;
     if (a === "subj") { d.subject = b.dataset.k; persist(); render(); }
-    else if (a === "topic") { d.topic[d.subject] = b.dataset.k; persist(); render(); }
+  else if (a === "topic") {
+    const s = SUBJECTS[d.subject] ? d.subject : "math", list = steps(s), at = d.steps[s + ":all"] || 0, cu = (list[Math.min(at, list.length - 1)] || {}).unit || 0;
+    const hs = [...$$(`#view-path .dl-unit[data-t="${b.dataset.k}"]`)], h = hs.find(x => +x.dataset.u >= cu) || hs[0];
+    if (h) h.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
     else if (a === "node") openNode(+b.dataset.i);
   }, true);
   const sec = document.createElement("section"); sec.className = "view"; sec.id = "view-path";
