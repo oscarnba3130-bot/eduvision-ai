@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { makeBio } from "./bio-facts.mjs";
+import { makeMore, makeNature } from "./topics2.mjs";
 let seed = 20261217;
 const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
 const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
@@ -251,6 +252,8 @@ const BODY = [
 CELL.forEach(([q, r, a, b, c, e]) => add("bc", "biology", "cell", q, r, [a, b, c], e));
 BODY.forEach(([q, r, a, b, c, e]) => add("bb", "biology", "body", q, r, [a, b, c], e));
 makeBio(add, pick);
+makeMore(add, fill, pick, ri, dec, gcd);
+makeNature(add, pick);
 const by = {}; out.forEach(q => { by[q.s + ":" + q.t] = (by[q.s + ":" + q.t] || 0) + 1; });
 writeFileSync(new URL("../public/bank.js", import.meta.url),
               "// Avtomatik yasalgan — scripts/make-bank.mjs\nwindow.EXTRA_BANK=" + JSON.stringify(out) + ";\n");

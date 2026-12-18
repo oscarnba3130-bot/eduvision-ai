@@ -14,8 +14,8 @@
   .dl-goal{display:flex;align-items:center;gap:10px;border:2px solid #e5e5e5;border-radius:16px;padding:12px 14px;margin-bottom:16px;background:#fff}
   .dl-goal .bar{flex:1;height:16px;border-radius:10px;background:#e5e5e5;overflow:hidden}
   .dl-goal .bar i{display:block;height:100%;background:#ffc800;border-radius:10px;transition:width .5s}
-  .dl-tabs{display:flex;gap:8px;margin-bottom:14px}
-  .dl-tabs button{flex:1;border:2px solid #e5e5e5;border-bottom-width:4px;background:#fff;border-radius:14px;padding:10px;font-weight:800;cursor:pointer;color:#777}
+  .dl-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .dl-tabs button{flex:1 1 30%;border:2px solid #e5e5e5;border-bottom-width:4px;background:#fff;border-radius:14px;padding:10px;font-weight:800;cursor:pointer;color:#777}
   .dl-tabs button.on{color:#fff;background:var(--uc);border-color:rgba(0,0,0,.15)}
   .dl-unit{border-radius:16px;color:#fff;padding:16px 18px;margin:22px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
   .dl-unit b{display:block;font-size:13px;opacity:.85;text-transform:uppercase;letter-spacing:.5px}.dl-unit span{font-size:18px;font-weight:800}
