@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { makeBio } from "./bio-facts.mjs";
 import { makeMore, makeNature } from "./topics2.mjs";
+import { makeChem, makeBio2 } from "./topics3.mjs";
 let seed = 20261217;
 const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
 const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
@@ -254,6 +255,9 @@ BODY.forEach(([q, r, a, b, c, e]) => add("bb", "biology", "body", q, r, [a, b, c
 makeBio(add, pick);
 makeMore(add, fill, pick, ri, dec, gcd);
 makeNature(add, pick);
+makeBio2(add, pick);
+makeChem(add, fill, pick, ri, dec, gcd);
+for (let i = out.length - 1; i >= 0; i--) { const q = out[i], fx = x => x.replace(/(\d)\.(\d)/g, "$1,$2"); q.o = q.o.map(fx); q.e = fx(q.e); q.q = fx(q.q); if (new Set(q.o).size < 4) out.splice(i, 1); }
 const by = {}; out.forEach(q => { by[q.s + ":" + q.t] = (by[q.s + ":" + q.t] || 0) + 1; });
 writeFileSync(new URL("../public/bank.js", import.meta.url),
               "// Avtomatik yasalgan — scripts/make-bank.mjs\nwindow.EXTRA_BANK=" + JSON.stringify(out) + ";\n");

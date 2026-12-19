@@ -1,7 +1,7 @@
 // Darsdosh AI — "O'quv yo'li": ketma-ket darslar, XP, yuraklar, seriya
 (function () {
   const LESSON_Q = 8, PER_UNIT = 5, MAX_HEARTS = 5, HEART_MS = 30 * 60 * 1000, DAILY_GOAL = 30;
-  const EMO = { math: "🔢", physics: "⚛️", english: "🇬🇧", biology: "🧬" };
+  const EMO = { math: "🔢", physics: "⚛️", english: "🇬🇧", biology: "🧬", chemistry: "⚗️" };
   const COLORS = ["#58cc02", "#1cb0f6", "#ce82ff", "#ff9600", "#ff4b4b", "#2b70c9"];
   const css = `
   #view-path{max-width:760px;margin:0 auto}

@@ -8,7 +8,8 @@ export const QUIZ_SUBJECTS = {
   math: { name: "Matematika", topics: { fractions: "Oddiy kasrlar", percent: "Foizlar", ratio: "Nisbat va proporsiya", powers: "Daraja va ildiz", equations: "Chiziqli tenglamalar", geometry: "Perimetr, yuza, hajm" } },
   physics: { name: "Fizika", topics: { motion: "Harakat va tezlik", density: "Massa va zichlik", pressure: "Bosim", newton: "Nyuton qonunlari", work: "Ish, quvvat, energiya", electricity: "Elektr toki" } },
   english: { name: "Ingliz tili", topics: { present: "Present Simple", continuous: "Present Continuous", past: "Past Simple", future: "Future Simple", compare: "Sifat darajalari", plural: "Otlarning ko'pligi" } },
-  biology: { name: "Biologiya", topics: { cell: "Hujayra tuzilishi", plants: "O'simliklar", animals: "Hayvonlar", body: "Inson organizmi" } }
+  biology: { name: "Biologiya", topics: { cell: "Hujayra tuzilishi", plants: "O'simliklar", animals: "Hayvonlar", body: "Inson organizmi", genetics: "Irsiyat va evolyutsiya", ecology: "Ekologiya" } },
+  chemistry: { name: "Kimyo", topics: { symbols: "Kimyoviy elementlar", valence: "Valentlik va formulalar", classes: "Oksid, kislota, asos, tuz", molar: "Modda miqdori va molyar massa", fraction: "Massa ulushi va eritmalar", reactions: "Kimyoviy reaksiyalar" } }
 };
 
 const ASPECTS = ["kundalik hayotdan masalalar", "qoidani tushunish", "xatoni topish", "hisoblash yoki qo'llash", "taqqoslash", "atamalar ma'nosi", "mantiqiy fikrlash", "jadval yoki rasmni tasavvur qilish"];
