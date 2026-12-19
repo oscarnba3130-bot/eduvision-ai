@@ -1,0 +1,10 @@
+import { readFileSync, writeFileSync } from "node:fs";
+const f = p => new URL(p, import.meta.url);
+const R = (p, pairs) => { let s = readFileSync(f(p), "utf8"); for (const [a, b] of pairs) { if (!s.includes(a)) throw new Error(p + ": topilmadi: " + a.slice(0, 50)); s = s.replace(a, b); } writeFileSync(f(p), s); };
+R("./make-bank.mjs", [['import { makeMore, makeNature } from "./topics2.mjs";', 'import { makeMore, makeNature } from "./topics2.mjs";\nimport { makeChem, makeBio2 } from "./topics3.mjs";'], ["makeNature(add, pick);", "makeNature(add, pick);\nmakeBio2(add, pick);\nmakeChem(add, fill, pick, ri, dec, gcd);\nfor (let i = out.length - 1; i >= 0; i--) { const q = out[i], fx = x => x.replace(/(\\d)\\.(\\d)/g, \"$1,$2\"); q.o = q.o.map(fx); q.e = fx(q.e); q.q = fx(q.q); if (new Set(q.o).size < 4) out.splice(i, 1); }"]]);
+const BIO = ['cell: "Hujayra tuzilishi", plants: "O\'simliklar", animals: "Hayvonlar", body: "Inson organizmi" } }', 'cell: "Hujayra tuzilishi", plants: "O\'simliklar", animals: "Hayvonlar", body: "Inson organizmi", genetics: "Irsiyat va evolyutsiya", ecology: "Ekologiya" } }'];
+const CH = 'symbols: "Kimyoviy elementlar", valence: "Valentlik va formulalar", classes: "Oksid, kislota, asos, tuz", molar: "Modda miqdori va molyar massa", fraction: "Massa ulushi va eritmalar", reactions: "Kimyoviy reaksiyalar" } }';
+R("../public/index.html", [[BIO[0] + "\n};", BIO[1] + ",\n  chemistry: { name: \"Kimyo\", color: \"#d6336c\", topics: {\n    " + CH + "\n};"]]);
+R("../src/quiz.js", [[BIO[0] + "\n};", BIO[1] + ",\n  chemistry: { name: \"Kimyo\", topics: { " + CH + "\n};"]]);
+R("../public/path.js", [['biology: "🧬" }', 'biology: "🧬", chemistry: "⚗️" }']]);
+console.log("ok");
